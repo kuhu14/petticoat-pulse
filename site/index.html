@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agewise · Find your people, by age and country</title>
+<title>Petticoat Customer Finder · The Petticoat Company</title>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
@@ -69,22 +69,47 @@ footer{font-size:12px;color:var(--muted)}
 .price input{font:inherit;width:6.5em;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
 .states{max-height:none}
 .states.short .bar:nth-child(n+13){display:none}
+#pilot-card h3,.plan h3{font-size:14px;font-weight:600;margin:16px 0 2px}
+#pilot-card ul,#pilot-card ol,.plan ul{margin:8px 0 0;padding-left:20px;font-size:13px}
+#pilot-card li,.plan li{margin:3px 0}
+.pilot-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.pilot-figs>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.pilot-figs .tile-v{font-size:24px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.phase{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.phase b{display:block;font-size:13px}
 .linkbtn{font:inherit;font-size:13px;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;margin-top:8px}
 .tagline{margin:-.35rem 0 .6rem;font-family:var(--serif);font-size:1.15rem;color:var(--accent)}
+.pages{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:-6px 0 -8px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin}
+.pages a{flex:none;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line)}
+.pages a:hover{color:var(--fg);border-color:var(--muted)}
+.pages a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pages a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.off{display:none!important}
 </style>
 </head>
 <body>
 <main class="pt">
 <header>
-<h1>Agewise</h1>
-<p class="tagline">Find your people, by age and country</p>
-<p class="lede" id="lede">Loading the latest figures…</p>
-<p class="muted">Population counts: World Bank (UN World Population Prospects), latest year <span id="t-year">—</span>, refreshed automatically each month (last fetched <span id="t-fetched">—</span>). Diaspora sizes come from national censuses and India's Ministry of External Affairs. How likely each age group is to buy is built from national marriage data (NFHS-5) and an estimated wear rate. Who can afford it comes from income surveys, and who shops online from the World Bank Global Findex. All are listed under Assumptions.</p>
+<h1>Petticoat Customer Finder</h1>
+<p class="tagline">Where The Petticoat Company's next customers are, and how to reach them</p>
+<p class="lede" id="lede" data-page="overview">Loading the latest figures…</p>
+<p class="muted" data-page="overview">Population counts: World Bank (UN World Population Prospects), latest year <span id="t-year">—</span>, refreshed automatically each month (last fetched <span id="t-fetched">—</span>). Diaspora sizes come from national censuses and India's Ministry of External Affairs. How likely each age group is to buy is built from national marriage data (NFHS-5) and an estimated wear rate. Who can afford it comes from income surveys, and who shops online from the World Bank Global Findex. All are listed under Assumptions.</p>
 </header>
+<nav class="pages" id="pages" aria-label="Pages">
+<a href="#overview" data-go="overview">Overview</a>
+<a href="#india" data-go="india">India by state</a>
+<a href="#pilot" data-go="pilot">Singapore pilot</a>
+<a href="#communities" data-go="communities">Communities</a>
+<a href="#weddings" data-go="weddings">Weddings</a>
+<a href="#referrals" data-go="referrals">Referrals</a>
+<a href="#ask" data-go="ask">Ask the data</a>
+<a href="#method" data-go="method">Method</a>
+</nav>
 
-<section class="card" id="buyers">
+<section class="card" id="buyers" data-page="overview india pilot communities referrals">
 <h2>Not every wearer is a buyer</h2>
-<p class="muted">Choose who to count. The figures across the page follow your choice. Can afford it: in India, households for whom the price is at most 1.2% of monthly income (₹500 matches the middle-income line); abroad, households above the low-income line. Shops online: women who bought something online in the past year (World Bank Global Findex), adjusted for age and income.</p>
+<p class="muted">Choose who to count. The figures on every page follow your choice. Can afford it: in India, households for whom the price is at most 1.2% of monthly income (₹500 matches the middle-income line); abroad, households above the low-income line. Shops online: women who bought something online in the past year (World Bank Global Findex), adjusted for age and income.</p>
 <div class="filters">
 <label><input type="checkbox" id="f-afford" checked> Can afford it</label>
 <span class="price" id="price-wrap"><label for="f-price">at a price in India of ₹</label><input type="number" id="f-price" min="50" max="20000" step="50" value="500" inputmode="numeric"><span id="price-note"></span></span>
@@ -93,14 +118,14 @@ footer{font-size:12px;color:var(--muted)}
 <div class="grid2" id="funnels"></div>
 </section>
 
-<div class="tiles">
+<div class="tiles" data-page="overview">
 <div class="card"><div class="muted" id="k-india-l">Likely customers in India</div><div class="tile-v" id="k-india">—</div><div class="muted">All women, by age</div></div>
 <div class="card"><div class="muted" id="k-abroad-l">Likely customers in the other 8 countries</div><div class="tile-v" id="k-abroad">—</div><div class="muted">Women of Indian origin</div></div>
 <div class="card"><div class="muted">Biggest market outside India</div><div class="tile-v" id="k-top">—</div><div class="muted"><span id="k-top-n">—</span> <span class="cust-l">likely buyers</span></div></div>
 <div class="card"><div class="muted">Age group with most buyers</div><div class="tile-v" id="k-peak">—</div><div class="muted">All nine countries together</div></div>
 </div>
 
-<div class="grid2">
+<div class="grid2" data-page="overview">
 <section class="card">
 <h2>Outside India: <span class="cust-l">likely buyers</span> by country</h2>
 <p class="muted">Women of Indian origin likely to buy, latest year. The uptake factor is lower where more of the community is Punjabi or Sikh, or was born outside India.</p>
@@ -117,20 +142,69 @@ footer{font-size:12px;color:var(--muted)}
 </section>
 </div>
 
-<section class="card">
+<section class="card" data-page="overview">
 <h2>Women aged 30–64 in <span class="sel-name">India</span>, 2000 onward</h2>
 <p class="muted">The core buying ages. All women in the country, not only those of Indian origin. Change the country in the chart above.</p>
 <div class="chart" id="trend-chart"></div>
 </section>
 
-<section class="card" id="states-card" hidden>
+<section class="card" id="states-card" data-page="india" hidden>
 <h2>India by state: <span class="cust-l">likely buyers</span></h2>
 <p class="muted">India's figure split across its states and union territories by population, household wealth and women's internet use (NFHS-5, 2019–21). States with many Sikh families count lower, as abroad. Other regional differences in traditional dress, such as in the Northeast or Jammu and Kashmir, are not modelled.</p>
 <div class="bars states short" id="state-bars"></div>
 <button type="button" class="linkbtn" id="state-more">Show all 36</button>
 </section>
 
-<section class="card" id="ask">
+<section class="card" id="pilot-card" data-page="pilot" hidden>
+<h2>Singapore pilot: a 90-day test</h2>
+<p class="muted" id="pilot-about"></p>
+<div class="pilot-figs" id="pilot-figs"></div>
+<p class="muted" id="pilot-ages"></p>
+<p id="pilot-goal" style="max-width:80ch;font-size:14px;margin:12px 0 0"></p>
+<div class="grid2">
+<div><h3>Channels</h3><div class="table-wrap"><table><thead><tr><th>Channel</th><th>What to do</th><th>Role</th></tr></thead><tbody id="pilot-channels"></tbody></table></div></div>
+<div><h3>Women's communities: likely the strongest route</h3><ul id="pilot-comm"></ul><p class="muted" id="pilot-rule"></p></div>
+<div><h3>Weddings</h3><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Idea</th></tr></thead><tbody id="pilot-wed"></tbody></table></div><p class="muted" id="pilot-kit"></p><p class="muted" id="pilot-where"></p></div>
+<div><h3>Scorecard</h3><div class="table-wrap"><table><thead><tr><th>Measure</th><th class="n">Target</th></tr></thead><tbody id="pilot-score"></tbody></table></div><p class="muted" id="pilot-score-note"></p></div>
+</div>
+<h3>The 90 days</h3>
+<div class="phases" id="pilot-phases"></div>
+<h3>Order of priority</h3>
+<ol id="pilot-prio"></ol>
+</section>
+
+<section class="card plan" id="communities-card" data-page="communities" hidden>
+<h2>Reaching women through communities</h2>
+<p class="muted" id="out-about"></p>
+<p id="out-rule" style="max-width:80ch;font-size:14px;margin:12px 0 0"></p>
+<h3>The system, in five steps</h3>
+<div class="phases" id="out-steps"></div>
+<div class="grid2">
+<div><h3>Connectors: who already reaches her</h3><div class="table-wrap"><table><thead><tr><th>Type</th><th>Examples</th><th>How she opts in</th></tr></thead><tbody id="out-conn"></tbody></table></div></div>
+<div><h3>Priority score: reach × fit × access</h3><div class="table-wrap"><table><thead><tr><th>Factor</th><th>Scale</th></tr></thead><tbody id="out-score"></tbody></table></div><p class="muted" id="out-score-note"></p></div>
+</div>
+<h3>Weekly tracker</h3>
+<div class="table-wrap"><table><thead><tr id="out-track-head"></tr></thead><tbody id="out-track"></tbody></table></div>
+<p class="muted" id="out-track-note"></p>
+</section>
+
+<section class="card plan" id="weddings-card" data-page="weddings" hidden>
+<h2>Finding weddings, planners and designers</h2>
+<p class="muted">Weddings are when families buy several at once. These sources say when weddings happen and who is planning, dressing and styling them.</p>
+<div class="table-wrap"><table><thead><tr><th>What</th><th>Where to find it</th><th>Use</th></tr></thead><tbody id="out-wed"></tbody></table></div>
+<p class="muted" id="out-wed-rule"></p>
+</section>
+
+<section class="card plan" id="referrals-card" data-page="referrals" hidden>
+<h2>Recommendation rewards</h2>
+<p class="muted">Members share a personal code. Their friends save on a first order, and members earn gifts as friends buy.</p>
+<div class="grid2">
+<div><div class="phases" id="out-ref-steps"></div><ul id="out-ref-rules"></ul><a class="linkbtn" id="out-ref-link" style="display:inline-block;text-decoration:none">Try the referral prototype →</a></div>
+<div><div class="pilot-figs" id="out-ref-cost" style="margin-top:8px"></div><p class="muted" id="out-ref-note"></p></div>
+</div>
+</section>
+
+<section class="card" id="ask" data-page="ask">
 <h2>Ask the data</h2>
 <p class="muted" id="chat-about">Ask about a country, an age group, a comparison or a trend. Answers are worked out in your browser from the figures on this page, by matching words in your question. No AI model is involved and nothing you type leaves this page.</p>
 <div class="chat-log" id="chat-log" aria-live="polite"></div>
@@ -141,7 +215,7 @@ footer{font-size:12px;color:var(--muted)}
 </form>
 </section>
 
-<section class="grid2" id="assumptions">
+<section class="grid2" id="assumptions" data-page="method">
 <div class="card">
 <h2>Assumptions: who can afford it and who shops online</h2>
 <p class="muted">Can afford it: the share of likely wearers in households with middle incomes or more. India uses the PRICE ICE 360 income survey; the US and UK use official poverty and low-income figures for people of Indian origin. The rest are estimates, marked with *. Shops online: World Bank Global Findex, share who used a phone or the internet to buy something online in the past year. The women's figure is adjusted by age (Findex reports ages 15–24 and 25+; women 55 and over are assumed to shop online less, by estimated settings that keep the 25+ average). With "Can afford it" on, it is also scaled up by the richest 60%'s figure, because better-off women shop online more.</p>
@@ -149,8 +223,8 @@ footer{font-size:12px;color:var(--muted)}
 </div>
 <div class="card">
 <h2>Assumptions: diaspora and weddings</h2>
-<p class="muted">Diaspora sizes and shares of women come from official counts where they exist; the source is under each row. Uptake factors are built from census shares (Punjabi or Sikh, born in India) and three estimated settings; see How the estimate works. Wedding activity (1–5) scores the estimated number of Indian weddings a year: the Indian-origin population × the country's marriage rate (5 = 20K or more, 4 = 10–20K, 3 = 5–10K, 2 = 2–5K, 1 = under 2K). The UAE scores 5 as the leading destination for Indian weddings held abroad. It is shown for context and does not change the figures.</p>
-<div class="table-wrap"><table><thead><tr><th>Country</th><th class="n">Indian-origin people</th><th class="n">Punjabi or Sikh</th><th class="n">Born in India</th><th class="n">Uptake factor</th><th class="n">Wedding activity</th><th>Why and source</th></tr></thead><tbody id="factors-body"></tbody></table></div>
+<p class="muted">Diaspora sizes and shares of women come from official counts where they exist. Uptake factors are built from census shares (Punjabi or Sikh, born in India) and three estimated settings; see How the estimate works. Wedding activity (1–5) scores the estimated number of Indian weddings a year: the Indian-origin population × the country's marriage rate (5 = 20K or more, 4 = 10–20K, 3 = 5–10K, 2 = 2–5K, 1 = under 2K). The UAE scores 5 as the leading destination for Indian weddings held abroad. It is shown for context and does not change the figures.</p>
+<div class="table-wrap"><table><thead><tr><th>Country</th><th class="n">Indian-origin people</th><th class="n">Punjabi or Sikh</th><th class="n">Born in India</th><th class="n">Uptake factor</th><th class="n">Wedding activity</th><th>Why</th></tr></thead><tbody id="factors-body"></tbody></table></div>
 </div>
 <div class="card">
 <h2>Assumptions: likelihood by age</h2>
@@ -159,11 +233,11 @@ footer{font-size:12px;color:var(--muted)}
 </div>
 </section>
 
-<details><summary>How the estimate works</summary>
+<details data-page="method" open><summary>How the estimate works</summary>
 <ul>
 <li>India: women in each age band × likelihood for that band.</li>
 <li>Other countries: women in each age band × share of the country's women who are of Indian origin × likelihood for that band × the country's uptake factor. The uptake factor is 0.5 (outside India the product is bought mainly for weddings, festivals and other occasions, not everyday use) × a community-mix adjustment (Punjabi and Sikh women, who mostly wear other traditional dress, count at 30%) × a birthplace adjustment (women born outside India count at 60%). The Punjabi/Sikh and born-in-India shares come from censuses; the 0.5, 30% and 60% are estimates.</li>
-<li>Population counts are real World Bank figures, re-fetched on the 1st of each month. Diaspora sizes and shares of women come from official counts (sources in the Assumptions table). Likelihood by age follows the share of women who have ever married (NFHS-5); uptake factors use census shares of Punjabi or Sikh women and of women born in India. Wedding activity scores come from national marriage rates. The wear rates and the three uptake settings are estimates: no public survey measures them, so replace them with your own sales or survey data when you can.</li>
+<li>Population counts are real World Bank figures, re-fetched on the 1st of each month. Diaspora sizes and shares of women come from official counts. Likelihood by age follows the share of women who have ever married (NFHS-5); uptake factors use census shares of Punjabi or Sikh women and of women born in India. Wedding activity scores come from national marriage rates. The wear rates and the three uptake settings are estimates: no public survey measures them, so replace them with your own sales or survey data when you can.</li>
 <li>Buyers: likely wearers × the share who can afford it × the share who shop online at their age. Each step can be switched off at the top of the page. Online shopping shares are World Bank Global Findex survey figures for all adults or women, not for women of Indian origin, and they cover buying anything online, not only clothing.</li>
 <li>Price (India only): a household can afford the product if the price is at most 1.2% of its monthly income. This setting is an estimate, chosen so that the default ₹500 matches the middle-income line (₹5 lakh a year). The share of households above each income comes from the PRICE ICE 360 survey 2020-21 (about 85% above ₹1.25 lakh, 35% above ₹5 lakh, 4% above ₹30 lakh), with shares in between interpolated. Abroad, the price is a tiny share of income at any realistic level, so it does not change the other countries.</li>
 <li>India by state: India's figure is split by each state's share of the population, its share of India's richest households (the richest X%, where X is the share who can afford it nationally) and women's internet use, all from NFHS-5 (2019–21), then scaled back to India's total. States with many Sikh families count lower, by the same 30% rule used abroad (Census 2011). Each state is assumed to have India's age profile.</li>
@@ -274,8 +348,68 @@ function renderStates(){
 }
 const indiaAfford=()=>{const c=DATA.b&&DATA.b.india_price;const i=((DATA.b&&DATA.b.countries)||[]).find(r=>r.iso3==='IND');return (c&&affordAtPrice(c,FLT.price))??(i?i.afford_share:1);};
 
+function renderPilot(){
+  const card=$('pilot-card'),G=DATA.p;if(!G||!G.iso3){card.hidden=true;return;}
+  const F=model(DATA.w.rows,DATA.l,DATA.f,DATA.b,{afford:!!DATA.b,online:!!DATA.b,price:FLT.price});
+  const t=F.totals.find(r=>r.iso3===G.iso3);if(!t){card.hidden=true;return;}card.hidden=false;
+  const pr=x=>String(x||'').replace(/\{p\}/g,P.plural||P.name||'the product');
+  const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e;};
+  const rows=(id,list,cols)=>$(id).replaceChildren(...(list||[]).map(r=>{const tr=document.createElement('tr');cols.forEach(([k,c])=>{const td=el('td',pr(r[k]),c);tr.append(td);});return tr;}));
+  $('pilot-about').textContent=pr(G.why);
+  const figs=[['Women of Indian origin',t.indian_origin_women,'estimated'],['Likely to wear it',t.wearers,'']];
+  if(DATA.b)figs.push(['… and can afford it',t.affordable,''],['… and shops online',t.buyers,'the pilot\'s target']);
+  $('pilot-figs').replaceChildren(...figs.map(([l,v,n])=>{const d=document.createElement('div');d.append(el('div',l,'muted'),el('div',fmt(v),'tile-v'));if(n)d.append(el('div',n,'muted'));return d;}));
+  const top=F.buyers.filter(r=>r.iso3===G.iso3&&r.buyers>0).sort((a,b)=>b.buyers-a.buyers).slice(0,3);
+  $('pilot-ages').textContent=`Largest age groups of ${DATA.b?'likely online buyers':'likely wearers'} in ${t.country}: ${top.map(r=>`${r.age_band} (${fmt(r.buyers)})`).join(', ')}. Figures from the model above, with both buyer steps applied.`;
+  $('pilot-goal').textContent=pr(G.goal);
+  rows('pilot-channels',G.channels,[['channel'],['what'],['role']]);
+  $('pilot-comm').replaceChildren(...(G.communities||[]).map(c=>el('li',pr(c))));
+  $('pilot-rule').textContent=pr(G.community_rule);
+  rows('pilot-wed',G.wedding_partners,[['partner'],['idea']]);
+  $('pilot-kit').textContent=pr(G.wedding_kit);$('pilot-where').textContent=pr(G.where);
+  rows('pilot-score',G.scorecard,[['metric'],['target','n']]);
+  $('pilot-score-note').textContent=pr(G.scorecard_note);
+  $('pilot-phases').replaceChildren(...(G.phases||[]).map(ph=>{const d=document.createElement('div');d.className='phase';d.append(el('div',ph.days,'muted'),el('b',ph.title));const ul=document.createElement('ul');ul.style.margin='6px 0 0';ul.style.paddingLeft='18px';(ph.steps||[]).forEach(x=>ul.append(el('li',pr(x))));d.append(ul);return d;}));
+  $('pilot-prio').replaceChildren(...(G.priorities||[]).map(x=>el('li',pr(x))));
+}
+
+// Community outreach plan, weekly tracker (counts only) and referral rewards, from data/outreach.json.
+function renderOutreach(){
+  const O=DATA.o;['communities-card','weddings-card','referrals-card'].forEach(id=>$(id).hidden=!O);if(!O)return;
+  $('weddings-card').hidden=!(O.wedding_sources||[]).length;$('referrals-card').hidden=!O.referral;
+  const one=P.name||'product',many=P.plural||P.name||'the product';
+  const pr=x=>String(x||'').replace(/\{p_one\}/g,one).replace(/\{p\}/g,many);
+  const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e;};
+  const row=cells=>{const tr=document.createElement('tr');cells.forEach(([t,c])=>tr.append(el('td',t,c)));return tr;};
+  const phase=(top,title,text)=>{const d=el('div','','phase');d.append(el('div',top,'muted'),el('b',title));if(text)d.append(el('div',text));d.style.fontSize='13px';return d;};
+  $('out-about').textContent=pr(O.about);$('out-rule').textContent=pr(O.rule);
+  $('out-steps').replaceChildren(...(O.steps||[]).map((s,i)=>phase(`Step ${i+1}`,s.title,pr(s.text))));
+  $('out-conn').replaceChildren(...(O.connectors||[]).map(c=>row([[c.type],[pr(c.examples)],[pr(c.opt_in)]])));
+  $('out-score').replaceChildren(...(O.score||[]).map(s=>row([[s.factor],[s.scale]])));
+  $('out-score-note').textContent=pr(O.score_note);
+  const stages=O.stages||[];
+  $('out-track-head').replaceChildren(el('th','Country'),...stages.map(s=>el('th',s,'n')),el('th','Members','n'),el('th',`Likely ${cust()}`,'n'),el('th','Coverage','n'));
+  const tot=new Map(M.totals.map(r=>[r.iso3,r.buyers]));
+  $('out-track').replaceChildren(...(O.tracker||[]).map(t=>{const lb=tot.get(t.iso3)||0,m=t.members||0;
+    const cov=!m?'Not started':m/lb>=0.001?(Math.round(1000*m/lb)/10)+'%':'under 0.1%';
+    return row([[NAMES[t.iso3]||t.iso3],...stages.map((_,i)=>[String((t.connectors||[])[i]||0),'n']),[fmt(m),'n'],[fmt(lb),'n'],[cov,'n']]);}));
+  $('out-track-note').textContent=pr(O.tracker_note);
+  $('out-wed').replaceChildren(...(O.wedding_sources||[]).map(w=>row([[w.what],[w.source],[w.use]])));
+  $('out-wed-rule').textContent=pr(O.wedding_rule);
+  const R=O.referral;$('out-ref-link').hidden=!R||!R.link;
+  if(R){
+    $('out-ref-steps').replaceChildren(phase('Her friend',`${R.friend_discount_pct}% off`,'her first order, with a member\'s code'),phase(`Every ${R.every} friends who buy`,'A gift for the member',pr(`${R.gift}, or ${R.alt_pct}% off`)));
+    $('out-ref-rules').replaceChildren(...(R.rules||[]).map(x=>el('li',pr(x))));
+    if(R.link)$('out-ref-link').href=R.link;
+    const p=FLT.price,friend=p*R.friend_discount_pct/100,free=friend+p*R.cost_share_pct/100/R.every,pct=friend+p*R.alt_pct/100/R.every;
+    const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+    $('out-ref-cost').replaceChildren(...[['Cost per new customer, free gift',free],[`Cost per new customer, ${R.alt_pct}% off gift`,pct]].map(([l,v])=>{const d=document.createElement('div');d.append(el('div',l,'muted'),el('div',inr(v),'tile-v'),el('div',`${Math.round(100*v/p)}% of a ₹${p} first order`,'muted'));return d;}));
+    $('out-ref-note').textContent=pr(R.cost_note);
+  }
+}
+
 function renderStatic(){
-  renderFunnels();renderStates();
+  renderFunnels();renderStates();renderPilot();renderOutreach();
   if(DATA.b&&DATA.b.india_price){$('price-wrap').hidden=!FLT.afford;$('price-note').textContent=` (about ${Math.round(100*indiaAfford())}% of households in India)`;}else $('price-wrap').hidden=true;
   document.querySelectorAll('.cust-l').forEach(e=>e.textContent='likely '+cust());
   const pc=v=>v==null?'—':(Math.round(v*10)/10)+'%';
@@ -294,7 +428,7 @@ function renderStatic(){
   $('k-top').textContent=h.top?h.top.country:'—';$('k-top-n').textContent=h.top?fmt(h.top.buyers):'—';$('k-peak').textContent=h.peak;
   const rows=M.totals.filter(r=>r.iso3!=='IND'), max=d3.max(rows,r=>r.buyers)||1;
   $('abroad-bars').replaceChildren(...rows.map(r=>{const row=document.createElement('div');row.className='bar';const n=document.createElement('span');n.textContent=r.country;const t=document.createElement('div');const f=document.createElement('div');f.className='bar-fill';f.style.width=(100*r.buyers/max)+'%';t.append(f);const v=document.createElement('span');v.className='num';v.textContent=fmt(r.buyers);row.append(n,t,v);return row;}));
-  $('factors-body').replaceChildren(...M.factors.map(r=>{const tr=document.createElement('tr');[[r.country],[r.indian_origin_people==null?'All women':fmt(r.indian_origin_people),'n'],[r.punjabi_sikh_share==null?'—':Math.round(r.punjabi_sikh_share*1000)/10+'%','n'],[r.born_in_india_share==null?'—':Math.round(r.born_in_india_share*100)+'%','n'],[String(r.wear_factor),'n'],[r.weddings_per_year?`${r.wedding_score} (≈${fmt(r.weddings_per_year)}/yr)`:String(r.wedding_score),'n'],[r.note]].forEach(([t,c])=>{const td=document.createElement('td');if(c)td.className=c;td.textContent=t;tr.append(td);});if(r.source){const sd=document.createElement('div');sd.className='muted';sd.style.marginTop='3px';sd.style.fontSize='12px';sd.textContent='Source: '+r.source+(r.uptake_source&&r.uptake_source!=='Baseline'?'. Uptake: '+r.uptake_source:'')+(r.wedding_source&&r.wedding_source!=='Baseline'?'. Weddings: '+r.wedding_source:'');tr.lastChild.append(sd);}return tr;}));
+  $('factors-body').replaceChildren(...M.factors.map(r=>{const tr=document.createElement('tr');[[r.country],[r.indian_origin_people==null?'All women':fmt(r.indian_origin_people),'n'],[r.punjabi_sikh_share==null?'—':Math.round(r.punjabi_sikh_share*1000)/10+'%','n'],[r.born_in_india_share==null?'—':Math.round(r.born_in_india_share*100)+'%','n'],[String(r.wear_factor),'n'],[r.weddings_per_year?`${r.wedding_score} (≈${fmt(r.weddings_per_year)}/yr)`:String(r.wedding_score),'n'],[r.note]].forEach(([t,c])=>{const td=document.createElement('td');if(c)td.className=c;td.textContent=t;tr.append(td);});return tr;}));
   $('likelihood-body').replaceChildren(...M.likelihood.slice().sort((a,b)=>a.band_start-b.band_start).map(r=>{const tr=document.createElement('tr');const a=document.createElement('td');a.style.whiteSpace='nowrap';a.textContent=r.age_band;tr.append(a);[r.ever_married_pct,r.married_wear_rate_pct,r.likelihood_pct].forEach(v=>{const c=document.createElement('td');c.className='n';c.textContent=v==null?'—':v;tr.append(c);});return tr;}));
 }
 
@@ -477,7 +611,7 @@ function answer(raw){
   if(/calculat|computed|method|assumption|formula|uptake factor|how (does|do|is|are) (this|it|the estimate|these)|how.*estimat/.test(q))
     return `How the estimate works:\n• India: women in each age group × the likelihood for that age group.\n• Other countries: women of Indian origin in each age group × the likelihood × the country's uptake factor. The uptake factor is 0.5 (outside India the product is bought mainly for weddings, festivals and other occasions, not everyday use) × a community-mix adjustment (Punjabi and Sikh women, who mostly wear other traditional dress, count at 30%) × a birthplace adjustment (women born outside India count at 60%). The Punjabi/Sikh and born-in-India shares come from censuses; the 0.5, 30% and 60% are estimates.\n• Population counts are World Bank figures. Diaspora sizes come from national censuses and India's Ministry of External Affairs. Likelihood by age is built from real marriage data (NFHS-5) times an estimated wear rate. Uptake factors use census shares (Punjabi or Sikh, born in India) with estimated settings. Wedding scores come from national marriage rates and are context only. All are listed in the Assumptions tables.${isos.length===1&&isos[0]!=='IND'?`\n${the(isos[0]).replace(/^t/,'T')}'s uptake factor is ${factorOf(isos[0]).wear_factor}.`:''}`;
   if(/source|where.*(data|figures|numbers)|world bank|refresh|updat|how (old|recent|current)|latest data/.test(q))
-    return `Population counts come from the World Bank (UN World Population Prospects), female population by 5-year age group. They are re-fetched on the 1st of every month; the latest year is ${latest}, last fetched ${$('t-fetched').textContent}. Diaspora sizes come from national censuses and India's Ministry of External Affairs (sources in the Assumptions table). Likelihood by age uses NFHS-5 marriage data with an estimated wear rate; uptake factors use census shares of Punjabi or Sikh women and of women born in India.`;
+    return `Population counts come from the World Bank (UN World Population Prospects), female population by 5-year age group. They are re-fetched on the 1st of every month; the latest year is ${latest}, last fetched ${$('t-fetched').textContent}. Diaspora sizes come from national censuses and India's Ministry of External Affairs. Likelihood by age uses NFHS-5 marriage data with an estimated wear rate; uptake factors use census shares of Punjabi or Sikh women and of women born in India.`;
   if(/wedding/.test(q)){
     const rows=M.factors.slice().sort((a,b)=>(b.iso3==='IND')-(a.iso3==='IND')||b.wedding_score-a.wedding_score||(b.weddings_per_year||0)-(a.weddings_per_year||0));
     return `Wedding activity (1–5) rates how often Indian weddings, including destination weddings, happen in each country:\n${rows.map(r=>`• ${r.country}: ${r.wedding_score}${r.weddings_per_year?` (about ${fmt(r.weddings_per_year)} Indian weddings a year)`:r.iso3==='ARE'?' (leading destination for Indian weddings abroad)':r.iso3==='IND'?' (baseline)':''}`).join('\n')}\nThe yearly counts are the Indian-origin population × each country's marriage rate, so they are approximate. This is shown for context: it does not change the estimates.`;
@@ -538,10 +672,10 @@ function initChat(){
 
 const optional=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 Promise.all([...['data/women_by_age.json','data/age_likelihood.json','data/country_factors.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json();})),
-  optional('data/product.json'),optional('data/buyer_filters.json'),optional('data/india_states.json')])
-.then(([w,l,f,p,b,st])=>{
+  optional('data/product.json'),optional('data/buyer_filters.json'),optional('data/india_states.json'),optional('data/pilot_singapore.json'),optional('data/outreach.json')])
+.then(([w,l,f,p,b,st,pi,o])=>{
   P=p&&typeof p.name==='string'?p:{};
-  DATA={w,l,f,b,s:st};
+  DATA={w,l,f,b,s:st,p:pi,o};
   if(b&&b.india_price){FLT.price=b.india_price.default_price_inr;$('f-price').value=FLT.price;}
   if(!b){FLT.afford=FLT.online=false;$('buyers').hidden=true;}
   M=model(w.rows,l,f,b,FLT);
@@ -551,6 +685,16 @@ Promise.all([...['data/women_by_age.json','data/age_likelihood.json','data/count
   $('state-more').addEventListener('click',e=>{const sb=$('state-bars');const short=sb.classList.toggle('short');e.target.textContent=short?'Show all 36':'Show fewer';});
   $('t-fetched').textContent=w.fetched?new Date(w.fetched).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—';
   renderStatic();renderSelected();initChat();
+  // One page at a time, chosen by the address (#overview, #communities, …). A page whose
+  // data file is missing drops out of the menu.
+  const PAGES=[...document.querySelectorAll('#pages a')].map(a=>a.dataset.go);
+  const has=pg=>[...document.querySelectorAll('[data-page]')].some(e=>e.id!=='buyers'&&!e.hidden&&e.dataset.page.split(' ').includes(pg));
+  document.querySelectorAll('#pages a').forEach(a=>a.hidden=!has(a.dataset.go));
+  const go=()=>{let pg=location.hash.slice(1);if(!PAGES.includes(pg)||!has(pg))pg='overview';
+    document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('off',!e.dataset.page.split(' ').includes(pg)));
+    document.querySelectorAll('#pages a').forEach(a=>a.dataset.go===pg?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    if(pg==='overview')renderSelected();};
+  window.addEventListener('hashchange',()=>{go();window.scrollTo(0,0);});go();
   $('country-select').addEventListener('change',e=>{state.iso3=e.target.value;renderSelected();});
   let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(renderSelected,120);}).observe(document.querySelector('.pt'));
 })

@@ -1,0 +1,56 @@
+{
+  "about": "A 90-day test in Singapore: build awareness, trust and referrals among women of Indian origin through the communities they already belong to, rather than starting with conventional advertising. Optional: delete this file to hide the section.",
+  "iso3": "SGP",
+  "why": "Singapore is one city with a concentrated Indian community, established cultural associations, active women's groups, high online shopping and a strong wedding scene. It is small, so the pilot tests which messages and channels work, not volume. If it works, the same approach can be repeated in Malaysia, the UAE, the UK, Australia and other markets.",
+  "goal": "The question is not how many women the pilot can reach, but how many saree-wearing women it can turn into customers through trusted community networks. First milestone: three community partners and three retail partners on board.",
+  "channels": [
+    {"channel": "Instagram", "what": "3–4 reels a week on comfort, fit, fabric and draping; Singapore-based saree styling creators; customer reviews", "role": "Awareness"},
+    {"channel": "Facebook", "what": "Posts approved by community group admins, product demonstrations and targeted ads", "role": "Reach"},
+    {"channel": "WhatsApp", "what": "A WhatsApp Business catalogue, size help, opt-in group offers, referral links, wedding and bulk-order enquiries", "role": "Conversion"},
+    {"channel": "TikTok", "what": "Creator-led styling and wedding-preparation videos", "role": "Younger women"},
+    {"channel": "YouTube", "what": "Draping videos and how to choose the right {p}", "role": "Education"},
+    {"channel": "Google", "what": "Search ads for saree accessories and {p}", "role": "Purchase intent"}
+  ],
+  "communities": [
+    "Women's networks by language or region: Telugu, Tamil, Bengali, Gujarati, Punjabi and North Indian",
+    "Indian women's associations with festive bazaars and textile or entrepreneur clubs",
+    "Women's wings of community and cultural associations",
+    "Family and community groups (for example Marwari, Agarwal, Jain)",
+    "Indian mothers' groups and working women's groups",
+    "Groups for Indian expats and new arrivals"
+  ],
+  "community_rule": "Go through each group's admin for a sponsored post, product introduction or opt-in offer. Never collect private WhatsApp numbers or send unsolicited messages.",
+  "wedding_partners": [
+    {"partner": "Saree boutiques", "idea": "Keep samples and offer them with saree purchases"},
+    {"partner": "Bridal boutiques", "idea": "Bridal packages"},
+    {"partner": "Make-up and saree draping artists", "idea": "Recommend the product while dressing the bride and family"},
+    {"partner": "Wedding planners", "idea": "Include it in bridal preparation kits"},
+    {"partner": "Photographers and wedding stylists", "idea": "Visibility through styling partnerships"}
+  ],
+  "wedding_kit": "A wedding saree essentials kit: two or three premium {p} in colours to match the wedding sarees, comfortable fabric and fit, a bundle price and delivery before the wedding. It is for the bride's mother, sisters, relatives, bridesmaids and guests too, not just the bride.",
+  "where": "Little India (Serangoon Road) has the most Indian ethnic-wear and wedding shopping, so start there when approaching retailers.",
+  "phases": [
+    {"days": "Days 1–15", "title": "Build access", "steps": ["Find 15–20 relevant WhatsApp and community groups", "Contact the two largest women's networks", "Find 10 Singapore-based Indian fashion creators", "Meet 5 saree and bridal retailers"]},
+    {"days": "Days 16–45", "title": "Build awareness", "steps": ["Run Instagram and Facebook campaigns", "Hold 2 community product demonstrations", "Send products to 5–10 creators", "Launch the WhatsApp Business catalogue"]},
+    {"days": "Days 46–75", "title": "Drive sales", "steps": ["Test wedding packages", "Introduce referral rewards", "Test retail partnerships", "Measure repeat purchases and referrals"]},
+    {"days": "Days 76–90", "title": "Evaluate", "steps": ["Compare the cost of winning each customer", "Measure sales by channel", "Find the best-performing groups of customers", "Decide whether to scale up or change the offer"]}
+  ],
+  "scorecard": [
+    {"metric": "Community groups reached", "target": "15–20"},
+    {"metric": "Creator partnerships", "target": "5–10"},
+    {"metric": "Retail partnerships", "target": "3–5"},
+    {"metric": "Community demonstrations", "target": "2–3"},
+    {"metric": "Qualified customer leads", "target": "300"},
+    {"metric": "First-time customers", "target": "100"},
+    {"metric": "Sales through referrals", "target": "Track separately"},
+    {"metric": "Cost of winning a customer", "target": "Set a baseline"}
+  ],
+  "scorecard_note": "Proposed targets, not market benchmarks.",
+  "priorities": [
+    "Women's networks: the two largest established groups",
+    "Instagram and Facebook: build awareness and enquiries",
+    "Three saree retailers: get the product seen in shops",
+    "Weddings: a higher-value offer built around occasions",
+    "WhatsApp referrals: lasting word of mouth"
+  ]
+}

@@ -14,10 +14,10 @@ const ind = M.totals.find((t) => t.iso3 === "IND").buyers;
 assert.equal(M.totals.length, 9);
 assert.equal(M.totals[0].iso3, "IND");
 assert.equal(M.totals[1].iso3, "USA", "biggest market outside India");
-assert.ok(Math.abs(total / 1e6 - 318) < 1, `total ~318M, got ${total}`);
-assert.ok(Math.abs(ind / 1e6 - 316) < 1, `India ~316M, got ${ind}`);
+assert.ok(Math.abs(total / 1e6 - 311) < 1, `total ~311M, got ${total}`);
+assert.ok(Math.abs(ind / 1e6 - 309) < 1, `India ~309M, got ${ind}`);
 const usa = M.totals.find((t) => t.iso3 === "USA").buyers;
-assert.ok(Math.abs(usa / 1e3 - 533) < 5, `USA ~533K, got ${usa}`);
+assert.ok(Math.abs(usa / 1e3 - 466) < 5, `USA ~466K, got ${usa}`);
 
 const text = buildDataText(M, w.fetched);
 assert.equal(text, buildDataText(computeModel(w.rows, l, f), w.fetched), "data block is stable");
@@ -45,19 +45,20 @@ assert.equal(validateMessages([q("a"), a("y".repeat(5000)), q("b")])[1].content.
 assert.equal(costUsd({ input_tokens: 1e6 }), 5);
 assert.equal(costUsd({ cache_read_input_tokens: 1e6, output_tokens: 1e6 }), 25.5);
 // Age groups come ready-ranked, so the AI does not have to scan the table.
-assert.match(text, /United Kingdom: 1\. 55-59 \(\d+\)/);
-assert.match(text, /Canada: 1\. 60-64 \(\d+\)/);
+assert.match(text, /United Kingdom: 1\. 30-34 \(\d+\)/);
+assert.match(text, /Canada: 1\. 30-34 \(\d+\)/);
+assert.match(text, /India: 1\. 30-34 \(\d+\)/, "likelihood peaks at 30-34");
 assert.match(text, /Growth in all women aged 30-64[^\n]*\n1\. [A-Z][^:]+: [+-]\d/);
 // Buyer filters: same figures as the dashboard with both filters on.
 const bf = read("buyer_filters.json");
 const MF = computeModel(w.rows, l, f, bf);
 const tf = (iso) => MF.totals.find((t) => t.iso3 === iso);
 assert.equal(tf("USA").buyers, usa, "wearers unchanged by filters");
-assert.ok(Math.abs(tf("IND").affordable / 1e6 - 111) < 1, `India can afford ~111M, got ${tf("IND").affordable}`);
-assert.ok(Math.abs(tf("IND").online / 1e6 - 15.3) < 0.1, `India online ~15.3M, got ${tf("IND").online}`);
-assert.ok(Math.abs(tf("USA").online / 1e3 - 412) < 2, `USA online ~412K, got ${tf("USA").online}`);
+assert.ok(Math.abs(tf("IND").affordable / 1e6 - 108) < 1, `India can afford ~108M, got ${tf("IND").affordable}`);
+assert.ok(Math.abs(tf("IND").online / 1e6 - 15.8) < 0.1, `India online ~15.8M, got ${tf("IND").online}`);
+assert.ok(Math.abs(tf("USA").online / 1e3 - 381) < 2, `USA online ~381K, got ${tf("USA").online}`);
 const abroadOnline = MF.totals.filter((t) => t.iso3 !== "IND").reduce((a, t) => a + t.online, 0);
-assert.ok(Math.abs(abroadOnline / 1e3 - 878) < 3, `abroad online ~878K, got ${abroadOnline}`);
+assert.ok(Math.abs(abroadOnline / 1e3 - 826) < 3, `abroad online ~826K, got ${abroadOnline}`);
 assert.equal(MF.totals[1].iso3, "USA");
 const textF = buildDataText(MF, w.fetched, prod);
 assert.match(textF, /Three steps: likely wearers .* -> can afford it .* -> likely online buyers/);
@@ -89,6 +90,6 @@ assert.ok(Math.abs(stSum - indOnline) < 40, `states add up to India (${stSum} vs
 const textS = buildDataText(MS, w.fetched, prod);
 assert.match(textS, /India by state[^\n]*\n[^\n]*\n1\. Maharashtra \| \d+/);
 assert.match(textS, /Rs 1500 = 9%/);
-assert.match(textS, /buyers in India at each price.*Rs 1500 = 4[01]\d{5}\b/); // ~4.1M, matches the page
+assert.match(textS, /buyers in India at each price.*Rs 1500 = 4[12]\d{5}\b/); // ~4.2M, matches the page
 console.log(`data block with states: ~${Math.round(textS.length / 3.5)} tokens`);
 console.log("state checks passed");

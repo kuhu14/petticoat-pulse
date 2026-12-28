@@ -1,0 +1,65 @@
+{
+  "about": "A system for reaching likely buyers through the communities and businesses they already trust, without ads and without bought contact lists. The figures above say where the women are; this section turns them into an organised plan, a weekly tracker and a referral programme. Optional: delete this file to hide the section.",
+  "rule": "Women's contact details are collected only when a woman chooses to join, with her consent recorded. Buying, scraping or bulk-messaging contact lists is illegal in most of these countries (India's DPDP Act and TRAI rules, the UK GDPR, Singapore's PDPA, Canada's CASL and others) and gets WhatsApp numbers banned. This page is public, so it holds counts only: names and numbers stay in the private tracker.",
+  "steps": [
+    {"title": "Map", "text": "List every group and business that already reaches saree-wearing women, by country and city: these are the connectors."},
+    {"title": "Score", "text": "Give each one a priority score of reach × fit × access, from 1 to 3 each, and approach the highest first."},
+    {"title": "Track", "text": "Move each connector through the stages below. Review once a week and push the top 10 forward."},
+    {"title": "Collect opt-ins", "text": "Women join through a QR code at an event, a size-fitting camp, a WhatsApp Community, a wedding kit order or a friend's referral link. Each sign-up records the connector's code and her consent."},
+    {"title": "Measure", "text": "Count sign-ups and sales per connector, cost per sign-up and referrals per member. Drop what doesn't work and copy what does in the next city."}
+  ],
+  "connectors": [
+    {"type": "Women's associations and women's wings", "examples": "Indian women's associations; women's wings of cultural associations", "opt_in": "QR code at festive bazaars and events"},
+    {"type": "Language and regional groups", "examples": "Tamil, Telugu, Bengali, Gujarati, Marathi and Malayali groups", "opt_in": "A post approved by the admin, with a join link"},
+    {"type": "Temple and festival committees", "examples": "Navratri, Diwali, Pongal, Onam and Durga Puja events", "opt_in": "A stall or size-fitting camp"},
+    {"type": "Mothers' and working women's groups", "examples": "Parent networks, professional circles", "opt_in": "An opt-in offer through the admin"},
+    {"type": "Saree drapers and bridal make-up artists", "examples": "Artists who dress the bride and her family", "opt_in": "Their own referral code"},
+    {"type": "Wedding planners", "examples": "Planners for Indian weddings at home and abroad", "opt_in": "A wedding kit for the bride's family and guests"},
+    {"type": "Saree and bridal boutiques, blouse tailors", "examples": "Shops where she buys the saree or has the blouse stitched", "opt_in": "Samples at the counter with a QR code"},
+    {"type": "Designers and creators", "examples": "Ethnic-wear designers, saree styling creators", "opt_in": "Their own code in posts and videos"}
+  ],
+  "score": [
+    {"factor": "Reach", "scale": "1: under 200 people · 2: 200–2,000 · 3: over 2,000"},
+    {"factor": "Fit", "scale": "1: few wear sarees · 2: some, for occasions · 3: most wear sarees often"},
+    {"factor": "Access", "scale": "1: no contact yet · 2: a warm introduction · 3: we know the admin or owner"}
+  ],
+  "score_note": "Scores run from 1 to 27. A score of 18 or more means approach this week.",
+  "stages": ["Identified", "Contacted", "Met", "Agreed", "Active", "Bringing sign-ups"],
+  "tracker": [
+    {"iso3": "IND", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "SGP", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "MYS", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "ARE", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "GBR", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "USA", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "CAN", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "AUS", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
+    {"iso3": "NZL", "connectors": [0, 0, 0, 0, 0, 0], "members": 0}
+  ],
+  "tracker_note": "Update these counts each week from the private tracker. Coverage is members who have opted in ÷ likely buyers from the model above, so it shows where reach is lowest.",
+  "wedding_sources": [
+    {"what": "How many weddings in India, and when", "source": "CAIT's estimates for each wedding season; auspicious wedding dates in the Hindu calendar", "use": "Plan stock and outreach 6–8 weeks before each season"},
+    {"what": "Indian weddings in Singapore", "source": "SingStat: marriages by ethnic group", "use": "Size the wedding offer each year"},
+    {"what": "Wedding planners, make-up and draping artists in India", "source": "WedMeGood, WeddingWire India and ShaadiSaga, by city", "use": "A list of wedding partners to score"},
+    {"what": "Wedding vendors abroad", "source": "Instagram hashtags and locations, such as saree draper Singapore or Indian bridal make-up London", "use": "Partners in diaspora cities"},
+    {"what": "Boutiques, saree shops and blouse tailors", "source": "Google Maps searches by city", "use": "Retail partners and places to leave samples"},
+    {"what": "Many vendors at once", "source": "Wedding expos: Bridal Asia in India, the Asian wedding shows in the UK", "use": "Dozens of contacts in a day"},
+    {"what": "Designers", "source": "The FDCI member list and NIFT alumni networks", "use": "Design collaborations and bridal collections"}
+  ],
+  "wedding_rule": "Research these by hand and contact businesses one at a time. Scraping directories breaks their terms of use. Check each source before relying on it.",
+  "referral": {
+    "friend_discount_pct": 10,
+    "every": 3,
+    "gift": "a free {p_one} with her next order",
+    "alt_pct": 15,
+    "cost_share_pct": 30,
+    "cost_note": "Assumes it costs 30% of the price to make and pack one (an estimate: replace it with the real figure), that a friend's first order is one {p_one} at the India price set at the top of the page, and that gifts are counted at what they cost to make.",
+    "rules": [
+      "A friend counts only once she has paid for her first order, not when she signs up.",
+      "The same phone number, email or delivery address can't count twice, which stops self-referrals.",
+      "Gifts ship inside her next order, so overseas members cost no extra postage.",
+      "Gifts are capped each year, and returned orders don't count."
+    ],
+    "link": "referral.html"
+  }
+}

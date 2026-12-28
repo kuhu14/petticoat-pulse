@@ -1,6 +1,6 @@
-# Agewise
+# Petticoat Customer Finder
 
-A dashboard that estimates how many women are likely customers for a product, broken down by age group. It covers nine countries: India, the United States, the United Kingdom, the UAE, Canada, Singapore, Malaysia, New Zealand and Australia.
+Where The Petticoat Company's next customers are, and how to reach them. The dashboard estimates how many women are likely customers for its petticoats, broken down by age group, across nine countries: India, the United States, the United Kingdom, the UAE, Canada, Singapore, Malaysia, New Zealand and Australia. It also sets out how to reach them through communities, weddings and recommendations, with the plan, the method and the figures split into separate pages.
 
 It works in three steps: women likely to wear the product, those of them whose households can afford it, and those who also shop online. By default it shows the last step, likely online buyers, because not every wearer is a buyer.
 
@@ -9,13 +9,16 @@ Population figures come from the World Bank and refresh automatically every mont
 **Live dashboard:**
 
 - AWS: https://d23pe8lsq60j7w.cloudfront.net
-- GitHub Pages: https://kuhu14.github.io/agewise/
+- GitHub Pages: https://kuhu14.github.io/petticoat-customer-finder/
 
 ## What the dashboard shows
 
 - **Not every wearer is a buyer:** two filters, both on by default, narrow likely wearers to those who can afford it and those who shop online. A funnel shows each step for India and for the other eight countries, and every figure on the page follows the filters. With both off, the page counts likely wearers.
 - **A price setting for India:** enter your price next to "Can afford it" and the share of Indian households that can afford it changes (55% at ₹250, 35% at ₹500, 9% at ₹1,500)
 - **India by state:** likely buyers in each of India's 36 states and union territories
+- **Singapore pilot:** a 90-day plan for testing Singapore through women's communities, social media and weddings. It shows the market from the model (likely wearers, those who can afford it and those who shop online, with the largest age groups), the channels, community and wedding partners by type, the four phases, a scorecard of proposed targets and the order of priority. The plan lives in [site/data/pilot_singapore.json](site/data/pilot_singapore.json); edit it there, or delete the file to hide the section.
+- **Reaching women through communities:** a system for reaching likely buyers through the groups and businesses they already trust, without ads or bought contact lists. It has five steps (map, score, track, collect opt-ins, measure) and the types of connector, such as women's associations, festival committees, saree drapers, wedding planners, boutiques and designers, with how women opt in through each. It also has a priority score (reach × fit × access) and a weekly tracker of connectors at each stage and members by country. Coverage is members ÷ likely buyers. The section also lists where to find wedding planners, vendors and designers, and the recommendation rewards: a friend gets 10% off her first order, and every 3 friends who buy earn a free petticoat or 15% off, with the cost per new customer at the India price. The tracker holds counts only, because the page is public; names and numbers stay in a private tracker. Everything lives in [site/data/outreach.json](site/data/outreach.json); update the counts there each week, or delete the file to hide the section.
+- **Referral prototype** ([site/referral.html](site/referral.html)): a demo of the recommendation rewards. A woman joins and gets a code and a link to share, sees her progress to the next gift, and the team view sets the rules, shows what each new customer costs and lists members by country. It uses sample people and keeps what you enter in the browser, so it signs no one up. A real version needs a store or database, a privacy notice and an email or WhatsApp provider.
 - Total likely buyers, in India and abroad
 - Likely buyers outside India, ranked by country
 - A breakdown by age group for the selected country, with likely buyers drawn against likely wearers (hover for each step)
@@ -34,7 +37,7 @@ likely wearers = women in the target group × likelihood for that age group × u
 These likely wearers are then narrowed to buyers (see [From wearers to buyers](#from-wearers-to-buyers)).
 
 - **Women in the target group.** In India this is every woman in the age group. Elsewhere it is women of Indian origin, estimated from the size of the diaspora and its share of women.
-- **Likelihood by age** ([site/data/age_likelihood.json](site/data/age_likelihood.json)) is the share of women in each age group likely to buy. It is built from real marriage data: the share of women who have ever married at each age ([NFHS-5, 2019–21](https://dhsprogram.com/pubs/pdf/FR375/FR375_II.pdf), via the DHS Program API; NFHS covers ages 15–49, so 99.5% is assumed from 50 up) × an estimated wear rate for married women (60% at 20–34, 70% at 35–49, 78% from 50), plus 3% of never-married women for occasional wear. The result is 0% under 15, 10% at 15–19, 38% at 20–24, 58% at 30–34, 69% at 35–49 and 78% from 50. The wear rates are the estimated part: no national survey measures them. Trade reports say sarees still dominate among middle-aged and older women and are giving way to salwar kameez and western wear among younger urban women, which is why the rate rises with age.
+- **Likelihood by age** ([site/data/age_likelihood.json](site/data/age_likelihood.json)) is the share of women in each age group likely to buy. It is built from real marriage data: the share of women who have ever married at each age ([NFHS-5, 2019–21](https://dhsprogram.com/pubs/pdf/FR375/FR375_II.pdf), via the DHS Program API; NFHS covers ages 15–49, so 99.5% is assumed from 50 up) × an estimated wear rate for married women (70% at 15–19, 75% at 20–24, 77% at 25–29, a peak of 80% at 30–34, then about 4 points lower for each five years after, down to 39% from 80), plus 3% of never-married women for occasional wear. The result is 0% under 15, 12% at 15–19, 47% at 20–24, 69% at 25–29, a peak of 78% at 30–34, then 74% at 35–39, 66% at 45–49, 55% at 60–64 and 39% from 80. The wear rates are the estimated part: no national survey measures them. The peak at 30–34 follows market experience: by then nearly all women have married, and wear falls off at older ages.
 - **Uptake factor** ([site/data/country_factors.json](site/data/country_factors.json)) scales the likelihood down outside India:
 
   ```
@@ -82,19 +85,19 @@ likely online buyers = likely wearers × share who can afford it × share who sh
 - **Can afford it:** the share of likely wearers in households with middle incomes or more. India: 35%, from the PRICE ICE 360 survey 2020-21 (about 31% of people in middle-class households earning ₹5–30 lakh a year, about 4% in richer ones). United States: 94% (6% of Indian Americans live in poverty, Pew Research Center, ACS 2022). United Kingdom: 74% (26% of people in Indian households have low income after housing costs, DWP Households Below Average Income, to March 2024). The other six countries publish no such figure for their Indian community, so their shares (55–89%) are estimates.
 - **Shops online:** [World Bank Global Findex](https://www.worldbank.org/en/publication/globalfindex), share who used a phone or the internet to buy something online in the past year (indicator `fin26b`). The women's figure is the starting point (India 11.4% in 2024; 53.8–79.6% elsewhere, mostly 2021). It is adjusted by age using Findex's 15–24 and 25+ figures, with women 55 and over assumed to shop online less (estimated settings that keep the 25+ average unchanged). With "Can afford it" on, it is also scaled by the richest 60%'s figure, because better-off women shop online more.
 
-With both filters on, India has about 15.3M likely online buyers out of 316M likely wearers, and the other eight countries about 878K out of 1.6M. Findex measures buying anything online, for all adults or women in the country, not only women of Indian origin. The UAE's figure (26% in 2021) is far below the other high-income countries here and may understate online shopping there.
+With both filters on, India has about 15.8M likely online buyers out of 309M likely wearers, and the other eight countries about 826K out of 1.5M. Findex measures buying anything online, for all adults or women in the country, not only women of Indian origin. The UAE's figure (26% in 2021) is far below the other high-income countries here and may understate online shopping there.
 
 | Country | Can afford it | Women buying online (Findex) | Likely wearers | Likely online buyers |
 |---|---|---|---|---|
-| India | 35% | 11.4% (2024) | 316M | 15.3M |
-| United States | 94% | 77.7% | 533K | 412K |
-| Canada | 89%* | 69.2% | 287K | 179K |
-| United Kingdom | 74% | 62.9% | 174K | 80K |
-| Australia | 87%* | 79.6% | 79K | 57K |
-| Malaysia | 60%* | 53.8% (2024) | 152K | 56K |
-| UAE | 55%* | 26.0% | 342K | 54K |
-| New Zealand | 85%* | 77.8% | 30K | 21K |
-| Singapore | 85%* | 55.2% | 37K | 18K |
+| India | 35% | 11.4% (2024) | 309M | 15.8M |
+| United States | 94% | 77.7% | 466K | 381K |
+| Canada | 89%* | 69.2% | 249K | 165K |
+| United Kingdom | 74% | 62.9% | 149K | 73K |
+| UAE | 55%* | 26.0% | 368K | 59K |
+| Malaysia | 60%* | 53.8% (2024) | 148K | 57K |
+| Australia | 87%* | 79.6% | 70K | 53K |
+| New Zealand | 85%* | 77.8% | 26K | 19K |
+| Singapore | 85%* | 55.2% | 34K | 18K |
 
 \* estimate. Findex years are 2021 unless shown.
 
@@ -102,9 +105,9 @@ With both filters on, India has about 15.3M likely online buyers out of 316M lik
 
 | Price | Households in India that can afford it | Likely online buyers in India |
 |---|---|---|
-| ₹250 | 55% | 23.9M |
-| ₹500 (default) | 35% | 15.3M |
-| ₹1,500 | 9% | 4.1M |
+| ₹250 | 55% | 24.6M |
+| ₹500 (default) | 35% | 15.8M |
+| ₹1,500 | 9% | 4.2M |
 
 Abroad the price is a tiny share of income at any realistic level, so it does not change the other countries.
 
@@ -120,7 +123,7 @@ population share × Sikh adjustment × share of India's richest X% of households
 - **Sikh adjustment:** Sikh women count at 30%, as abroad, using Census 2011 shares (Punjab 58%, Chandigarh 8%, Haryana 5%).
 - **Each state is assumed to have India's age profile.** Other regional differences in traditional dress, such as in the Northeast or Jammu and Kashmir, are not modelled. Check the state list against your own sense of where the product sells.
 
-At the default price the top states are Maharashtra (2.1M likely online buyers), Uttar Pradesh (1.9M), Tamil Nadu (1.5M), Kerala (1.3M), Rajasthan (1.0M) and Delhi (0.9M).
+At the default price the top states are Maharashtra (2.2M likely online buyers), Uttar Pradesh (1.9M), Tamil Nadu (1.6M), Kerala (1.4M), Rajasthan (1.0M) and Delhi (0.9M).
 
 **Changing the filters' figures.** Each country's row in `buyer_filters.json` has `afford_share` (0–1), with `afford_estimate` and `afford_source` saying where it comes from, and the Findex percentages (`online_women_pct`, `online_young_pct`, `online_older_pct`, `online_richest60_pct`, `online_all_pct`, `online_year`). `senior_online_index` holds the estimated settings for women 55 and over. If you have your own sales or survey data, replace the estimated `afford_share` values first. Delete the file and the page goes back to counting likely wearers, with the filters hidden.
 
@@ -163,9 +166,12 @@ Buyer filters (`buyer_filters.json`; each country also has an `afford_source` fi
 ```
 site/
   index.html                 the dashboard (a single page, charts drawn with D3)
+  referral.html              demo of the recommendation rewards (sample data, kept in the browser)
+  data/outreach.json         community outreach plan, weekly tracker counts and referral rules (optional)
   data/age_likelihood.json   likelihood by age group
   data/buyer_filters.json    who can afford it (with India's price rule) and who shops online, by country
   data/india_states.json     population, wealth and internet use for India's states (NFHS-5)
+  data/pilot_singapore.json  the Singapore pilot plan (optional)
   data/country_factors.json  diaspora sizes, wedding scores and uptake factors
   data/product.json          optional product name; empty means neutral wording
   data/women_by_age.json     female population by country, year and age group (World Bank)
@@ -212,7 +218,7 @@ The chat panel sends questions to an AI model through a small proxy in [worker/]
 - The AWS version can use **Amazon Nova Lite** on Amazon Bedrock instead (deploy with `AiProvider=bedrock`). That needs no API key, because the chat Lambda's IAM role may call the model, and is billed to the AWS account. New AWS accounts can have very low Bedrock daily token quotas; check Service Quotas before switching.
 - **On Cloudflare** the chat uses Claude Opus 5.5 at low effort, with Anthropic's server-side fallback turned on. That needs an Anthropic API key with paid credits (roughly 1–4 US cents a question), kept as a Worker secret.
 - The proxy loads the dashboard's data files and gives the model the same figures the charts use, with instructions to answer only from them. That includes all three steps (likely wearers, can afford it, likely online buyers) by country and age group, the income and online shopping figures behind them, India's price rule with the share who can afford it at several prices, and India's state ranking. The AI uses the default price of ₹500. Questions about customers or the market are answered with likely online buyers unless the visitor asks about wearers or affordability. The AI does not see which filters the visitor has switched on.
-- Counts in the AI's answers are rounded the way the dashboard shows them (15.3M, 412K), even if the model copies an exact figure.
+- Counts in the AI's answers are rounded the way the dashboard shows them (15.8M, 381K), even if the model copies an exact figure.
 - **Daily spend cap:** the proxy adds up the cost of every answer, priced at or above the provider's rates, and stops calling the model once the day's total reaches the budget (default $1.00, resetting at midnight UTC). Each visitor is also limited to 20 questions a day. On AWS the counters are in DynamoDB and exact; on Cloudflare they are in Workers KV, which can lag, so a burst of questions can go slightly over.
 - Browsers can use the chat only from the dashboard's own pages (CORS).
 - When the cap is reached or the proxy can't be reached, the page shows its keyword-matched answer with a short note.
@@ -270,6 +276,6 @@ Then set `CHAT_API_URL` in [site/index.html](site/index.html) to the Worker's ad
 
 ## Status
 
-- The dashboard is live on AWS (https://d23pe8lsq60j7w.cloudfront.net, `ap-south-1`, served through CloudFront) and on GitHub Pages (https://kuhu14.github.io/agewise/). The data and the monthly refresh work on both.
+- The dashboard is live on AWS (https://d23pe8lsq60j7w.cloudfront.net, `ap-south-1`, served through CloudFront) and on GitHub Pages (https://kuhu14.github.io/petticoat-customer-finder/). The data and the monthly refresh work on both.
 - Both copies have the buyer filters (can afford it, shops online), the India price setting and the India state view. The AI chat answers from the same figures.
 - Both copies send chat questions to the AWS chat (https://cmn2s1fr5i.execute-api.ap-south-1.amazonaws.com), which asks Google Gemini.

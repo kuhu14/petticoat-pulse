@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the Agewise dashboard and its AI chat to AWS (ap-south-1), loads the
+# Deploys the Petticoat Customer Finder dashboard and its AI chat to AWS (ap-south-1), loads the
 # first month of data, and prints the public addresses.
 # Run from Git Bash in this folder:  ./deploy.sh
 # The chat uses Google Gemini; store its API key first (see README, "Deploying to AWS").
@@ -51,6 +51,9 @@ aws s3 cp site/data/country_factors.json "s3://$BUCKET/data/country_factors.json
 aws s3 cp site/data/product.json "s3://$BUCKET/data/product.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"
 aws s3 cp site/data/buyer_filters.json "s3://$BUCKET/data/buyer_filters.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"
 aws s3 cp site/data/india_states.json "s3://$BUCKET/data/india_states.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"
+aws s3 cp site/data/pilot_singapore.json "s3://$BUCKET/data/pilot_singapore.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"
+aws s3 cp site/data/outreach.json "s3://$BUCKET/data/outreach.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"
+aws s3 cp site/referral.html "s3://$BUCKET/referral.html" --region "$REGION" --content-type "text/html; charset=utf-8" --cache-control "max-age=300"
 
 echo "5/5 Loading the population data..."
 # Start from the repo's copy if the bucket has none yet, so the site works even when

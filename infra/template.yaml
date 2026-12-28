@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  Public Agewise dashboard. A private S3 bucket holds the static site and its data,
+  Public Petticoat Customer Finder dashboard. A private S3 bucket holds the static site and its data,
   served worldwide through CloudFront (Origin Access Control). A Python Lambda, run monthly
   by EventBridge Scheduler, re-fetches female population by age band from the World Bank API,
   writes data/women_by_age.json to the bucket and invalidates the CloudFront cache.
@@ -99,7 +99,7 @@ Resources:
     Properties:
       DistributionConfig:
         Enabled: true
-        Comment: Agewise dashboard
+        Comment: Petticoat Customer Finder dashboard
         DefaultRootObject: index.html
         HttpVersion: http2and3
         PriceClass: PriceClass_All
@@ -261,7 +261,7 @@ Resources:
   RefreshSchedule:
     Type: AWS::Scheduler::Schedule
     Properties:
-      Description: Monthly World Bank population refresh for the Agewise dashboard
+      Description: Monthly World Bank population refresh for the Petticoat Customer Finder dashboard
       ScheduleExpression: !Ref ScheduleCron
       ScheduleExpressionTimezone: !Ref ScheduleTimezone
       FlexibleTimeWindow:

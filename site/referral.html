@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petticoat referral rewards</title>
+<meta name="claude:search" content="A prototype referral rewards platform for a petticoat brand. Women join, get a personal code and link to share, and earn a gift such as a free petticoat or a discount for every few friends who place a first order. A team view sets the reward rules, shows what each new customer costs, and lists members and referrals by country.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f15);--ink:light-dark(#22141b,#f6eaf0);--muted:light-dark(#6d5a63,#c2aab6);--line:light-dark(#ecdbe3,#3e2a34);--brand:light-dark(#8a1550,#e0679f);--brand-ink:#fff;--band:light-dark(#8a1550,#3a1027);--gold:light-dark(#e79a00,#f5b83a);--soft:light-dark(#fbf1f5,#261720)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 10px}
+h2{font:700 26px/1.15 "Playfair Display",Georgia,serif;margin:0 0 12px}
+h3{font-size:16px;margin:20px 0 8px}
+header p{max-width:62ch;margin:0;color:#f7dbe8}
+.note{font-size:13px;color:var(--muted)}
+header .note{color:#e8bcd0;margin-top:10px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button{background:transparent;color:#fff;border:1.5px solid #ffffff80;border-radius:999px;padding:0 18px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#22141b}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;min-height:22px;margin-top:2px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.panel{background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.tier{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tier b{display:block}
+.num{font:700 30px/1 "Playfair Display",Georgia,serif;color:var(--brand)}
+.big{font:700 clamp(36px,6vw,56px)/1 "Playfair Display",Georgia,serif;color:var(--brand)}
+.dots{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.dot{width:46px;height:46px;border-radius:50%;border:2px dashed var(--brand);display:grid;place-items:center;font-weight:700;color:var(--brand)}
+.dot.on{background:var(--brand);border-style:solid;color:#fff}
+.code{font:700 26px/1.2 Inter,sans-serif;letter-spacing:.04em;background:var(--bg);border:2px dashed var(--gold);border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--line)}
+.pill.ok{background:var(--gold);color:#22141b}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--brand)}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.cost div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.cost b{display:block;font:700 26px/1.1 "Playfair Display",Georgia,serif;color:var(--brand)}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Recommend us, get gifts</h1>
+<p id="pitch">Share your code with friends. They get money off their first order, and you get a gift for every few friends who buy.</p>
+<p class="note">Demo only: joining here does not sign you up. The people shown are samples, and anything you enter stays in this browser. <a href="index.html#referrals" style="color:#fff">Back to the dashboard</a></p>
+<nav role="tablist">
+<button role="tab" id="t-join" aria-selected="true">Join</button>
+<button role="tab" id="t-me" aria-selected="false">My rewards</button>
+<button role="tab" id="t-team" aria-selected="false">Team view</button>
+</nav>
+</div></header>
+
+<main>
+<section class="band" id="p-join"><div class="wrap grid">
+<form class="panel" id="joinForm">
+<h2>Join the circle</h2>
+<label for="f-name">Your name</label><input id="f-name" required autocomplete="name">
+<label for="f-country">Country</label><select id="f-country"></select>
+<label for="f-contact">WhatsApp number or email</label><input id="f-contact" required>
+<label for="f-ref">Who recommended you? (their code, optional)</label><input id="f-ref" autocomplete="off">
+<label class="check"><input type="checkbox" id="f-consent" required><span>I agree to receive messages about my rewards and offers. I can stop them at any time.</span></label>
+<label class="check"><input type="checkbox" id="f-terms" required><span>I have read how my details are used (privacy notice).</span></label>
+<div class="row"><button type="submit">Get my code</button></div>
+</form>
+<div>
+<h2>How it works</h2>
+<div id="tiers"></div>
+<p class="note" id="rulesNote"></p>
+</div>
+</div></section>
+
+<section class="band" id="p-me" hidden><div class="wrap grid">
+<div class="panel">
+<label for="who">Viewing as</label><select id="who"></select>
+<p style="margin:16px 0 0">Your code</p>
+<div class="code" id="myCode"></div>
+<div class="row">
+<button id="copyLink">Copy my link</button>
+<a class="btn" id="waShare" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Share on WhatsApp</a>
+</div>
+<h3 id="progTitle"></h3>
+<div class="dots" id="dots"></div>
+<p id="progText" style="margin:0"></p>
+<div class="row"><button class="ghost" id="demoFriend">Demo: a friend joins with this code</button><button class="ghost" id="demoOrder">Demo: a friend places her first order</button></div>
+</div>
+<div>
+<h2>My gifts</h2>
+<div id="gifts"></div>
+<h3>Friends I recommended</h3>
+<div class="scroll"><table><thead><tr><th>Friend</th><th>Country</th><th>Status</th></tr></thead><tbody id="friends"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="p-team" hidden><div class="wrap">
+<div class="grid">
+<div class="panel">
+<h2>Reward rules</h2>
+<label for="r-preset">Preset</label>
+<select id="r-preset"><option value="">Custom</option><option value="free3">1 free petticoat for every 3 friends who buy</option><option value="pct3">15% off for every 3 friends who buy</option><option value="ladder">10% off after 1, free petticoat after 3, free set after 5</option></select>
+<label for="r-n">Friends who must buy for each gift</label><input id="r-n" type="number" min="1" max="20">
+<label for="r-type">Gift</label><select id="r-type"><option value="free">A free petticoat with her next order</option><option value="pct">Percentage off her next order</option></select>
+<label for="r-pct">Percentage off (if that gift)</label><input id="r-pct" type="number" min="5" max="50">
+<label for="r-friend">Friend's discount on her first order (%)</label><input id="r-friend" type="number" min="0" max="50">
+<label for="r-cap">Most gifts per member per year</label><input id="r-cap" type="number" min="1" max="50">
+</div>
+<div class="panel">
+<h2>What each new customer costs</h2>
+<label for="c-cur">Currency</label><select id="c-cur"><option>₹</option><option>S$</option><option>£</option><option>US$</option><option>AED </option><option>A$</option><option>C$</option><option>RM </option><option>NZ$</option></select>
+<div class="grid" style="gap:12px">
+<div><label for="c-price">Petticoat price</label><input id="c-price" type="number" min="1"></div>
+<div><label for="c-cogs">Cost to make and pack one</label><input id="c-cogs" type="number" min="0"></div>
+<div><label for="c-aov">Average first order</label><input id="c-aov" type="number" min="1"></div>
+</div>
+<div class="cost" id="costOut"></div>
+<p class="note" id="costNote"></p>
+</div>
+</div>
+
+<h2 style="margin-top:40px">Members and referrals</h2>
+<div class="cost" id="totals"></div>
+<div class="grid" style="margin-top:20px">
+<div><h3>Members by country</h3><div id="byCountry"></div></div>
+<div><h3>Rules that stop abuse</h3><ul style="padding-left:20px;margin:0">
+<li>A friend counts only once she pays for a first order, not when she signs up.</li>
+<li>No self-referrals: the same phone, email or delivery address can't count twice.</li>
+<li>Gifts ship inside her next order, so overseas members cost no extra postage.</li>
+<li>Gifts are capped each year, and returned orders don't count.</li>
+</ul></div>
+</div>
+<div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th>Member</th><th>Country</th><th>Code</th><th>Joined</th><th>Recommended by</th><th class="n">Friends who bought</th><th class="n">Gifts earned</th></tr></thead><tbody id="members"></tbody></table></div>
+<div class="row"><button class="ghost" id="exportCsv">Download members (CSV)</button><button class="ghost" id="reset">Reset to samples</button></div>
+</div></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const COUNTRIES=['India','Singapore','Malaysia','United Arab Emirates','United Kingdom','United States','Canada','Australia','New Zealand'];
+const PRESETS={free3:{n:3,type:'free',pct:15,friend:10,cap:6,ladder:false},pct3:{n:3,type:'pct',pct:15,friend:10,cap:6,ladder:false},ladder:{n:3,type:'free',pct:10,friend:10,cap:4,ladder:true}};
+const KEY='petticoat-referral-demo-v2';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const seed=()=>({
+  rules:{...PRESETS.free3},
+  cost:{cur:'₹',price:500,cogs:150,aov:500},
+  members:[
+    {name:'Lakshmi R.',country:'Singapore',contact:'+65 5550 1234',code:'LAKSHMI-417',joined:'2026-11-02',by:'',buyer:true},
+    {name:'Priya S.',country:'Singapore',contact:'+65 5550 2211',code:'PRIYA-208',joined:'2026-11-09',by:'LAKSHMI-417',buyer:true},
+    {name:'Meena K.',country:'Singapore',contact:'+65 5550 3390',code:'MEENA-552',joined:'2026-11-14',by:'LAKSHMI-417',buyer:true},
+    {name:'Anjali D.',country:'Malaysia',contact:'+60 5550 4410',code:'ANJALI-131',joined:'2026-11-20',by:'LAKSHMI-417',buyer:false},
+    {name:'Kavita M.',country:'United Kingdom',contact:'+44 5550 7711',code:'KAVITA-760',joined:'2026-11-05',by:'',buyer:true},
+    {name:'Sunita P.',country:'United Kingdom',contact:'+44 5550 9012',code:'SUNITA-384',joined:'2026-12-01',by:'KAVITA-760',buyer:true},
+    {name:'Revathi N.',country:'India',contact:'+91 55500 12345',code:'REVATHI-905',joined:'2026-12-10',by:'',buyer:true},
+    {name:'Divya A.',country:'United Arab Emirates',contact:'+971 55 500 1122',code:'DIVYA-646',joined:'2026-12-12',by:'PRIYA-208',buyer:false}
+  ],
+  redeemed:{},
+  current:'LAKSHMI-417'
+});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch{S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const money=v=>S.cost.cur+Math.round(v).toLocaleString();
+
+const friendsOf=code=>S.members.filter(m=>m.by===code);
+const bought=code=>friendsOf(code).filter(m=>m.buyer).length;
+const giftList=code=>{
+  const r=S.rules,b=bought(code),out=[];
+  if(r.ladder){
+    if(b>=1)out.push(`${r.pct}% off your next order`);
+    if(b>=3)out.push('A free petticoat with your next order');
+    if(b>=5)out.push('A free set of three petticoats');
+  }else{
+    const k=Math.min(Math.floor(b/r.n),r.cap);
+    for(let i=0;i<k;i++)out.push(r.type==='free'?'A free petticoat with your next order':`${r.pct}% off your next order`);
+  }
+  return out;
+};
+const giftWord=()=>S.rules.type==='free'?'a free petticoat':`${S.rules.pct}% off`;
+
+function renderTiers(){
+  const r=S.rules;
+  const steps=r.ladder
+    ?[['1','friend buys',`You get ${r.pct}% off your next order`],['3','friends buy','You get a free petticoat'],['5','friends buy','You get a free set of three']]
+    :[[String(r.n),r.n===1?'friend buys':'friends buy',`You get ${giftWord()} with your next order`],[String(r.n*2),'friends buy',`Another gift, up to ${r.cap} a year`]];
+  $('tiers').innerHTML=`<div class="tier"><span class="num">${r.friend}%</span><div><b>Your friend saves</b>${r.friend}% off her first order with your code</div></div>`+
+    steps.map(([n,l,g])=>`<div class="tier"><span class="num">${n}</span><div><b>${esc(l)}</b>${esc(g)}</div></div>`).join('');
+  $('rulesNote').textContent='A friend counts once she has paid for her first order. Gifts arrive inside your next order, wherever you live.';
+}
+
+function renderMe(){
+  const sel=$('who');
+  sel.innerHTML=S.members.map(m=>`<option value="${esc(m.code)}">${esc(m.name)} (${esc(m.country)})</option>`).join('');
+  if(!S.members.some(m=>m.code===S.current))S.current=S.members[0]?.code;
+  sel.value=S.current;
+  const me=S.members.find(m=>m.code===S.current);if(!me)return;
+  $('myCode').textContent=me.code;
+  const link=`${location.href.split('?')[0].split('#')[0]}?ref=${encodeURIComponent(me.code)}`;
+  $('copyLink').dataset.link=link;
+  $('waShare').href='https://wa.me/?text='+encodeURIComponent(`I wear these petticoats and love them. Use my code ${me.code} for ${S.rules.friend}% off your first order: ${link}`);
+  const r=S.rules,b=bought(me.code);
+  const goal=r.ladder?(b<1?1:b<3?3:5):r.n;
+  const have=r.ladder?Math.min(b,goal):b%r.n;
+  $('progTitle').textContent=r.ladder?`Progress to your next gift (${goal} friends)`:`Progress to your next gift`;
+  $('dots').innerHTML=Array.from({length:goal},(_,i)=>`<span class="dot${i<have?' on':''}">${i+1}</span>`).join('');
+  const left=goal-have;
+  $('progText').textContent=r.ladder&&b>=5?'You have earned every gift. Thank you!':`${left} more ${left===1?'friend':'friends'} to buy before your next gift.`;
+  const gifts=giftList(me.code),used=S.redeemed[me.code]||0;
+  $('gifts').innerHTML=gifts.length?gifts.map((g,i)=>`<div class="tier"><span class="num">${i+1}</span><div><b>${esc(g)}</b>${i<used?'<span class="pill">Used</span>':`<button class="ghost" data-redeem="${i}" style="margin-top:6px">Use on next order</button>`}</div></div>`).join(''):'<p class="note">No gifts yet. Share your code to earn your first.</p>';
+  const fr=friendsOf(me.code);
+  $('friends').innerHTML=fr.length?fr.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(f.country)}</td><td>${f.buyer?'<span class="pill ok">Bought, counts</span>':'<span class="pill">Joined, not bought yet</span>'}</td></tr>`).join(''):'<tr><td colspan="3" class="note">No friends yet.</td></tr>';
+}
+
+function renderTeam(){
+  const r=S.rules,c=S.cost;
+  $('r-n').value=r.n;$('r-type').value=r.type;$('r-pct').value=r.pct;$('r-friend').value=r.friend;$('r-cap').value=r.cap;
+  $('c-cur').value=c.cur;$('c-price').value=c.price;$('c-cogs').value=c.cogs;$('c-aov').value=c.aov;
+  const friendCost=c.aov*r.friend/100;
+  const giftCost=r.ladder?((c.aov*r.pct/100)+c.cogs+3*c.cogs)/5:(r.type==='free'?c.cogs:c.aov*r.pct/100)/r.n;
+  const total=friendCost+giftCost;
+  $('costOut').innerHTML=[['Friend\'s discount',friendCost],['Share of the gift',giftCost],['Total per new customer',total]].map(([l,v])=>`<div>${esc(l)}<b>${esc(money(v))}</b></div>`).join('')+`<div>Of her first order<b>${Math.round(total/c.aov*100)}%</b></div>`;
+  $('costNote').textContent='Gifts are counted at what they cost you to make, not their price. Compare the total with what an ad or a stall at an event costs per new customer.';
+  const ms=S.members,buyers=ms.filter(m=>m.by&&m.buyer).length,gifts=ms.reduce((a,m)=>a+giftList(m.code).length,0);
+  $('totals').innerHTML=[['Members',ms.length],['Joined through a friend',ms.filter(m=>m.by).length],['Friends who bought',buyers],['Gifts earned',gifts]].map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('');
+  const counts=COUNTRIES.map(k=>[k,ms.filter(m=>m.country===k).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const mx=Math.max(1,...counts.map(x=>x[1]));
+  $('byCountry').innerHTML=counts.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join('');
+  $('members').innerHTML=ms.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.country)}</td><td>${esc(m.code)}</td><td>${esc(m.joined)}</td><td>${esc(m.by||'—')}</td><td class="n">${bought(m.code)}</td><td class="n">${giftList(m.code).length}</td></tr>`).join('');
+}
+
+function render(){renderTiers();renderMe();renderTeam();save()}
+
+function show(tab){
+  for(const t of ['join','me','team']){$('t-'+t).setAttribute('aria-selected',t===tab);$('p-'+t).hidden=t!==tab}
+}
+['join','me','team'].forEach(t=>$('t-'+t).onclick=()=>show(t));
+
+$('f-country').innerHTML=COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+const ref=new URLSearchParams(location.search).get('ref');if(ref)$('f-ref').value=ref;
+
+$('joinForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('f-name').value.trim(),contact=$('f-contact').value.trim(),by=$('f-ref').value.trim().toUpperCase();
+  const norm=s=>s.replace(/[\s\-()]/g,'').toLowerCase();
+  if(S.members.some(m=>norm(m.contact)===norm(contact))){toast('That number or email has already joined');return}
+  const referrer=S.members.find(m=>m.code===by);
+  if(by&&!referrer){toast('That code was not found. Check it or leave it blank');return}
+  let code;do{code=(name.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'')||'FRIEND').slice(0,10)+'-'+(100+Math.floor(Math.random()*900))}while(S.members.some(m=>m.code===code));
+  S.members.push({name,country:$('f-country').value,contact,code,joined:today(),by:referrer?by:'',buyer:false});
+  S.current=code;e.target.reset();render();show('me');toast('Welcome! Your code is '+code);
+};
+$('who').onchange=e=>{S.current=e.target.value;render()};
+$('copyLink').onclick=async e=>{try{await navigator.clipboard.writeText(e.target.dataset.link);toast('Link copied')}catch{toast(e.target.dataset.link)}};
+$('demoFriend').onclick=()=>{
+  const names=['Asha','Nandini','Shreya','Pooja','Radha','Gayathri','Bhavna','Ishita','Usha','Rekha'];
+  const me=S.members.find(m=>m.code===S.current);
+  const n=names[Math.floor(Math.random()*names.length)]+' '+String.fromCharCode(65+Math.floor(Math.random()*26))+'.';
+  let code;do{code=n.split(' ')[0].toUpperCase()+'-'+(100+Math.floor(Math.random()*900))}while(S.members.some(m=>m.code===code));
+  S.members.push({name:n,country:me.country,contact:'demo-'+code,code,joined:today(),by:me.code,buyer:false});
+  render();toast(n+' joined with your code');
+};
+$('demoOrder').onclick=()=>{
+  const f=friendsOf(S.current).find(m=>!m.buyer);
+  if(!f){toast('No friend is waiting to buy. Add one first');return}
+  const before=giftList(S.current).length;f.buyer=true;render();
+  toast(giftList(S.current).length>before?`${f.name} bought. You earned a gift!`:`${f.name} bought. She now counts`);
+};
+$('gifts').onclick=e=>{const b=e.target.closest('[data-redeem]');if(!b)return;S.redeemed[S.current]=(S.redeemed[S.current]||0)+1;render();toast('Gift will be added to the next order')};
+
+$('r-preset').onchange=e=>{const p=PRESETS[e.target.value];if(p){S.rules={...p};render()}};
+const num=(id,lo,hi)=>Math.min(hi,Math.max(lo,Number($(id).value)||lo));
+['r-n','r-type','r-pct','r-friend','r-cap'].forEach(id=>$(id).onchange=()=>{
+  S.rules={n:num('r-n',1,20),type:$('r-type').value,pct:num('r-pct',5,50),friend:num('r-friend',0,50),cap:num('r-cap',1,50),ladder:false};
+  $('r-preset').value='';render();
+});
+['c-cur','c-price','c-cogs','c-aov'].forEach(id=>$(id).onchange=()=>{
+  S.cost={cur:$('c-cur').value,price:num('c-price',1,1e7),cogs:num('c-cogs',0,1e7),aov:num('c-aov',1,1e7)};render();
+});
+$('exportCsv').onclick=()=>{
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const rows=[['Name','Country','Contact','Code','Joined','Recommended by','Has bought','Friends who bought','Gifts earned'],...S.members.map(m=>[m.name,m.country,m.contact,m.code,m.joined,m.by,m.buyer?'yes':'no',bought(m.code),giftList(m.code).length])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='referral-members.csv';a.click();
+};
+$('reset').onclick=()=>{if(confirm('Replace everything with the sample members?')){S=seed();render();toast('Samples restored')}};
+
+render();
+if(ref)show('join');
+}
+</script>
+</body>
+</html>
