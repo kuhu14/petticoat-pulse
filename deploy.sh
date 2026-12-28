@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the Petticoat Customer Finder dashboard and its AI chat to AWS (ap-south-1), loads the
+# Deploys the Petticoat Pulse dashboard and its AI chat to AWS (ap-south-1), loads the
 # first month of data, and prints the public addresses.
 # Run from Git Bash in this folder:  ./deploy.sh
 # The chat uses Google Gemini; store its API key first (see README, "Deploying to AWS").

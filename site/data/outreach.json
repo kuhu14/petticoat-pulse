@@ -2,49 +2,239 @@
   "about": "A system for reaching likely buyers through the communities and businesses they already trust, without ads and without bought contact lists. The figures above say where the women are; this section turns them into an organised plan, a weekly tracker and a referral programme. Optional: delete this file to hide the section.",
   "rule": "Women's contact details are collected only when a woman chooses to join, with her consent recorded. Buying, scraping or bulk-messaging contact lists is illegal in most of these countries (India's DPDP Act and TRAI rules, the UK GDPR, Singapore's PDPA, Canada's CASL and others) and gets WhatsApp numbers banned. This page is public, so it holds counts only: names and numbers stay in the private tracker.",
   "steps": [
-    {"title": "Map", "text": "List every group and business that already reaches saree-wearing women, by country and city: these are the connectors."},
-    {"title": "Score", "text": "Give each one a priority score of reach × fit × access, from 1 to 3 each, and approach the highest first."},
-    {"title": "Track", "text": "Move each connector through the stages below. Review once a week and push the top 10 forward."},
-    {"title": "Collect opt-ins", "text": "Women join through a QR code at an event, a size-fitting camp, a WhatsApp Community, a wedding kit order or a friend's referral link. Each sign-up records the connector's code and her consent."},
-    {"title": "Measure", "text": "Count sign-ups and sales per connector, cost per sign-up and referrals per member. Drop what doesn't work and copy what does in the next city."}
+    {
+      "title": "Map",
+      "text": "List every group and business that already reaches saree-wearing women, by country and city: these are the connectors."
+    },
+    {
+      "title": "Score",
+      "text": "Give each one a priority score of reach × fit × access, from 1 to 3 each, and approach the highest first."
+    },
+    {
+      "title": "Track",
+      "text": "Move each connector through the stages below. Review once a week and push the top 10 forward."
+    },
+    {
+      "title": "Collect opt-ins",
+      "text": "Women join through a QR code at an event, a size-fitting camp, a WhatsApp Community, a wedding kit order or a friend's referral link. Each sign-up records the connector's code and her consent."
+    },
+    {
+      "title": "Measure",
+      "text": "Count sign-ups and sales per connector, cost per sign-up and referrals per member. Drop what doesn't work and copy what does in the next city."
+    }
   ],
   "connectors": [
-    {"type": "Women's associations and women's wings", "examples": "Indian women's associations; women's wings of cultural associations", "opt_in": "QR code at festive bazaars and events"},
-    {"type": "Language and regional groups", "examples": "Tamil, Telugu, Bengali, Gujarati, Marathi and Malayali groups", "opt_in": "A post approved by the admin, with a join link"},
-    {"type": "Temple and festival committees", "examples": "Navratri, Diwali, Pongal, Onam and Durga Puja events", "opt_in": "A stall or size-fitting camp"},
-    {"type": "Mothers' and working women's groups", "examples": "Parent networks, professional circles", "opt_in": "An opt-in offer through the admin"},
-    {"type": "Saree drapers and bridal make-up artists", "examples": "Artists who dress the bride and her family", "opt_in": "Their own referral code"},
-    {"type": "Wedding planners", "examples": "Planners for Indian weddings at home and abroad", "opt_in": "A wedding kit for the bride's family and guests"},
-    {"type": "Saree and bridal boutiques, blouse tailors", "examples": "Shops where she buys the saree or has the blouse stitched", "opt_in": "Samples at the counter with a QR code"},
-    {"type": "Designers and creators", "examples": "Ethnic-wear designers, saree styling creators", "opt_in": "Their own code in posts and videos"}
+    {
+      "type": "Women's associations and women's wings",
+      "examples": "Indian women's associations; women's wings of cultural associations",
+      "opt_in": "QR code at festive bazaars and events"
+    },
+    {
+      "type": "Language and regional groups",
+      "examples": "Tamil, Telugu, Bengali, Gujarati, Marathi and Malayali groups",
+      "opt_in": "A post approved by the admin, with a join link"
+    },
+    {
+      "type": "Temple and festival committees",
+      "examples": "Navratri, Diwali, Pongal, Onam and Durga Puja events",
+      "opt_in": "A stall or size-fitting camp"
+    },
+    {
+      "type": "Mothers' and working women's groups",
+      "examples": "Parent networks, professional circles",
+      "opt_in": "An opt-in offer through the admin"
+    },
+    {
+      "type": "Saree drapers and bridal make-up artists",
+      "examples": "Artists who dress the bride and her family",
+      "opt_in": "Their own referral code"
+    },
+    {
+      "type": "Wedding planners",
+      "examples": "Planners for Indian weddings at home and abroad",
+      "opt_in": "A wedding kit for the bride's family and guests"
+    },
+    {
+      "type": "Saree and bridal boutiques, blouse tailors",
+      "examples": "Shops where she buys the saree or has the blouse stitched",
+      "opt_in": "Samples at the counter with a QR code"
+    },
+    {
+      "type": "Designers and creators",
+      "examples": "Ethnic-wear designers, saree styling creators",
+      "opt_in": "Their own code in posts and videos"
+    }
   ],
   "score": [
-    {"factor": "Reach", "scale": "1: under 200 people · 2: 200–2,000 · 3: over 2,000"},
-    {"factor": "Fit", "scale": "1: few wear sarees · 2: some, for occasions · 3: most wear sarees often"},
-    {"factor": "Access", "scale": "1: no contact yet · 2: a warm introduction · 3: we know the admin or owner"}
+    {
+      "factor": "Reach",
+      "scale": "1: under 200 people · 2: 200–2,000 · 3: over 2,000"
+    },
+    {
+      "factor": "Fit",
+      "scale": "1: few wear sarees · 2: some, for occasions · 3: most wear sarees often"
+    },
+    {
+      "factor": "Access",
+      "scale": "1: no contact yet · 2: a warm introduction · 3: we know the admin or owner"
+    }
   ],
   "score_note": "Scores run from 1 to 27. A score of 18 or more means approach this week.",
-  "stages": ["Identified", "Contacted", "Met", "Agreed", "Active", "Bringing sign-ups"],
+  "stages": [
+    "Identified",
+    "Contacted",
+    "Met",
+    "Agreed",
+    "Active",
+    "Bringing sign-ups"
+  ],
   "tracker": [
-    {"iso3": "IND", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "SGP", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "MYS", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "ARE", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "GBR", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "USA", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "CAN", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "AUS", "connectors": [0, 0, 0, 0, 0, 0], "members": 0},
-    {"iso3": "NZL", "connectors": [0, 0, 0, 0, 0, 0], "members": 0}
+    {
+      "iso3": "IND",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "SGP",
+      "connectors": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "MYS",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "ARE",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "GBR",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "USA",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "CAN",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "AUS",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    },
+    {
+      "iso3": "NZL",
+      "connectors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "members": 0
+    }
   ],
   "tracker_note": "Update these counts each week from the private tracker. Coverage is members who have opted in ÷ likely buyers from the model above, so it shows where reach is lowest.",
   "wedding_sources": [
-    {"what": "How many weddings in India, and when", "source": "CAIT's estimates for each wedding season; auspicious wedding dates in the Hindu calendar", "use": "Plan stock and outreach 6–8 weeks before each season"},
-    {"what": "Indian weddings in Singapore", "source": "SingStat: marriages by ethnic group", "use": "Size the wedding offer each year"},
-    {"what": "Wedding planners, make-up and draping artists in India", "source": "WedMeGood, WeddingWire India and ShaadiSaga, by city", "use": "A list of wedding partners to score"},
-    {"what": "Wedding vendors abroad", "source": "Instagram hashtags and locations, such as saree draper Singapore or Indian bridal make-up London", "use": "Partners in diaspora cities"},
-    {"what": "Boutiques, saree shops and blouse tailors", "source": "Google Maps searches by city", "use": "Retail partners and places to leave samples"},
-    {"what": "Many vendors at once", "source": "Wedding expos: Bridal Asia in India, the Asian wedding shows in the UK", "use": "Dozens of contacts in a day"},
-    {"what": "Designers", "source": "The FDCI member list and NIFT alumni networks", "use": "Design collaborations and bridal collections"}
+    {
+      "what": "How many weddings in India, and when",
+      "source": "CAIT's estimates for each wedding season; auspicious wedding dates in the Hindu calendar",
+      "use": "Plan stock and outreach 6–8 weeks before each season"
+    },
+    {
+      "what": "Indian weddings in Singapore",
+      "source": "SingStat: marriages by ethnic group",
+      "use": "Size the wedding offer each year"
+    },
+    {
+      "what": "Wedding planners, make-up and draping artists in India",
+      "source": "WedMeGood, WeddingWire India and ShaadiSaga, by city",
+      "use": "A list of wedding partners to score"
+    },
+    {
+      "what": "Wedding vendors abroad",
+      "source": "Instagram hashtags and locations, such as saree draper Singapore or Indian bridal make-up London",
+      "use": "Partners in diaspora cities"
+    },
+    {
+      "what": "Boutiques, saree shops and blouse tailors",
+      "source": "Google Maps searches by city",
+      "use": "Retail partners and places to leave samples"
+    },
+    {
+      "what": "Many vendors at once",
+      "source": "Wedding expos: Bridal Asia in India, the Asian wedding shows in the UK",
+      "use": "Dozens of contacts in a day"
+    },
+    {
+      "what": "Designers",
+      "source": "The FDCI member list and NIFT alumni networks",
+      "use": "Design collaborations and bridal collections"
+    }
   ],
   "wedding_rule": "Research these by hand and contact businesses one at a time. Scraping directories breaks their terms of use. Check each source before relying on it.",
   "referral": {
@@ -61,5 +251,213 @@
       "Gifts are capped each year, and returned orders don't count."
     ],
     "link": "referral.html"
+  },
+  "partners": {
+    "iso3": "SGP",
+    "title": "Singapore: wedding partners to approach",
+    "about": "Businesses that serve Indian weddings in Singapore, found in public listings and articles in December 2026. Fit is how closely each serves saree-wearing brides and families (3 = closely). Reach and access aren't known yet: add them in the private tracker to get each priority score.",
+    "note": "Check each one is still trading before contacting it, and contact businesses one at a time through their own published channels. The make-up artists come from one curated list, not independent reviews.",
+    "list": [
+      {
+        "name": "Impressario Inc",
+        "type": "Wedding planner",
+        "what": "Plans Indian weddings, mostly at gurdwaras and Hindu temples",
+        "area": "—",
+        "fit": 3,
+        "source": "WeddingSutra, Nov 2018",
+        "url": "https://weddingsutra.com/blog/weaving-wonder-into-weddings-impressario-inc-on-indian-nuptials-in-singapore",
+        "note": "Source is from 2018: check it is still active"
+      },
+      {
+        "name": "Alangkaar",
+        "type": "Wedding decor",
+        "what": "Custom Indian wedding decor and styling",
+        "area": "—",
+        "fit": 3,
+        "source": "Alangkaar's own blog, Jun 2026",
+        "url": "https://alangkaar.blogspot.com/2026/06/indian-wedding-decor-singapore-creating.html",
+        "note": "Promotional page: confirm what they do"
+      },
+      {
+        "name": "Rosette Designs & Co.",
+        "type": "Wedding planner",
+        "what": "Event styling and wedding planning since 2013; not Indian-focused",
+        "area": "Ubi",
+        "fit": 1,
+        "source": "Honeycombers, Jun 2026",
+        "url": "https://thehoneycombers.com/singapore/wedding-planners-in-singapore/",
+        "note": ""
+      },
+      {
+        "name": "MakeupBySharmi",
+        "type": "Make-up and saree draping",
+        "what": "Temple wedding and solemnisation make-up; saree draping and pre-pleating",
+        "area": "—",
+        "fit": 3,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Tasfia Beauty",
+        "type": "Make-up and saree draping",
+        "what": "South and North Indian bridal make-up; saree and dupatta draping",
+        "area": "—",
+        "fit": 3,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Beauty by Niv",
+        "type": "Make-up and saree draping",
+        "what": "Make-up, hair and saree draping for brides and the bridal party",
+        "area": "—",
+        "fit": 3,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Makeupbyroxx",
+        "type": "Make-up artist",
+        "what": "South Indian bridal make-up, receptions and engagements",
+        "area": "—",
+        "fit": 3,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "MakeoverbyDHARSH",
+        "type": "Make-up artist",
+        "what": "Temple weddings, receptions, engagements and bangle ceremonies",
+        "area": "—",
+        "fit": 3,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Makeup By Rashidah Jones",
+        "type": "Make-up and saree draping",
+        "what": "Bridal make-up and hair; sari and hijab draping",
+        "area": "—",
+        "fit": 2,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Luxx.beauty",
+        "type": "Make-up artist",
+        "what": "Bridal, wedding-guest and bangle ceremony make-up",
+        "area": "—",
+        "fit": 2,
+        "source": "SingaporeBrides, Jun 2026",
+        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+        "note": ""
+      },
+      {
+        "name": "StyleMart",
+        "type": "Bridal boutique",
+        "what": "Sarees, lehengas and embroidered bridal sarees; on the national heritage business registry",
+        "area": "Selegie Road",
+        "fit": 3,
+        "source": "Guidesify, Jun 2024",
+        "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Jinder's (Studio J by Jinders)",
+        "type": "Bridal boutique",
+        "what": "Indian bridal wear since 1995: sarees, lehengas, made-to-measure, sizes up to 5XL",
+        "area": "Little India",
+        "fit": 3,
+        "source": "Perfect Weddings",
+        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+        "note": ""
+      },
+      {
+        "name": "Dakshaini Silks",
+        "type": "Saree shop and tailor",
+        "what": "Tailored saris and blouses since 1992; on the national heritage business registry",
+        "area": "Little India",
+        "fit": 3,
+        "source": "National Heritage Board",
+        "url": "https://www.nhb.gov.sg/what-we-do/our-work/sector-development/heritage-businesses/sg-heritage-business-registry/little-india/dakshaini-silks-pte-ltd",
+        "note": "Stitches blouses: a natural place to offer petticoats"
+      },
+      {
+        "name": "Parvathi Sarees",
+        "type": "Saree shop",
+        "what": "Sarees, bridal blouses, petticoats and jewellery",
+        "area": "Serangoon Road",
+        "fit": 3,
+        "source": "Guidesify, Jun 2024",
+        "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
+        "note": "Already sells petticoats: a stockist or a competitor"
+      },
+      {
+        "name": "Saree Centre",
+        "type": "Saree shop",
+        "what": "Sarees, lehengas and salwar kameez, with customisation",
+        "area": "Serangoon Road",
+        "fit": 3,
+        "source": "Guidesify, Jun 2024",
+        "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Urban Sarees",
+        "type": "Bridal boutique",
+        "what": "North and South Indian designer and boutique wear, bridal and daily, since 2010",
+        "area": "—",
+        "fit": 3,
+        "source": "Perfect Weddings",
+        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+        "note": ""
+      },
+      {
+        "name": "Saheli Bridal House",
+        "type": "Bridal boutique",
+        "what": "Rents bridal outfits and accessories; North and South Indian make-up and hair",
+        "area": "—",
+        "fit": 3,
+        "source": "Perfect Weddings",
+        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+        "note": ""
+      },
+      {
+        "name": "Mélange Singapore",
+        "type": "Designer boutique",
+        "what": "Indian designer wear from established and new designers, since 2015",
+        "area": "—",
+        "fit": 3,
+        "source": "TheSmartLocal",
+        "url": "https://thesmartlocal.com/read/sarees-online-singapore/",
+        "note": ""
+      },
+      {
+        "name": "Sarees.sg",
+        "type": "Online label",
+        "what": "Indian and fusion fashion online",
+        "area": "Online",
+        "fit": 2,
+        "source": "Perfect Weddings",
+        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+        "note": ""
+      },
+      {
+        "name": "Ekana Label",
+        "type": "Designer label",
+        "what": "Saris with Mughal art printed on the pallu; maternity-friendly wear",
+        "area": "—",
+        "fit": 2,
+        "source": "TheSmartLocal",
+        "url": "https://thesmartlocal.com/read/sarees-online-singapore/",
+        "note": ""
+      }
+    ]
   }
 }

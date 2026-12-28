@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petticoat Customer Finder · The Petticoat Company</title>
+<title>Petticoat Pulse · The numbers beneath every saree</title>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
@@ -91,8 +91,8 @@ footer{font-size:12px;color:var(--muted)}
 <body>
 <main class="pt">
 <header>
-<h1>Petticoat Customer Finder</h1>
-<p class="tagline">Where The Petticoat Company's next customers are, and how to reach them</p>
+<h1>Petticoat Pulse</h1>
+<p class="tagline">The numbers beneath every saree</p>
 <p class="lede" id="lede" data-page="overview">Loading the latest figures…</p>
 <p class="muted" data-page="overview">Population counts: World Bank (UN World Population Prospects), latest year <span id="t-year">—</span>, refreshed automatically each month (last fetched <span id="t-fetched">—</span>). Diaspora sizes come from national censuses and India's Ministry of External Affairs. How likely each age group is to buy is built from national marriage data (NFHS-5) and an estimated wear rate. Who can afford it comes from income surveys, and who shops online from the World Bank Global Findex. All are listed under Assumptions.</p>
 </header>
@@ -191,6 +191,14 @@ footer{font-size:12px;color:var(--muted)}
 <section class="card plan" id="weddings-card" data-page="weddings" hidden>
 <h2>Finding weddings, planners and designers</h2>
 <p class="muted">Weddings are when families buy several at once. These sources say when weddings happen and who is planning, dressing and styling them.</p>
+<div id="out-partners-wrap" hidden>
+<h3 id="out-partners-title"></h3>
+<p class="muted" id="out-partners-about"></p>
+<div class="row" style="justify-content:flex-start;margin-top:8px"><label for="out-partners-type" class="muted" style="margin:0">Show</label><select id="out-partners-type"></select><span class="muted" id="out-partners-count"></span></div>
+<div class="table-wrap"><table><thead><tr><th>Business</th><th>Type</th><th>What they do</th><th>Area</th><th class="n">Fit</th><th>Found in</th></tr></thead><tbody id="out-partners"></tbody></table></div>
+<p class="muted" id="out-partners-note"></p>
+<h3>Where to find more</h3>
+</div>
 <div class="table-wrap"><table><thead><tr><th>What</th><th>Where to find it</th><th>Use</th></tr></thead><tbody id="out-wed"></tbody></table></div>
 <p class="muted" id="out-wed-rule"></p>
 </section>
@@ -396,6 +404,20 @@ function renderOutreach(){
   $('out-track-note').textContent=pr(O.tracker_note);
   $('out-wed').replaceChildren(...(O.wedding_sources||[]).map(w=>row([[w.what],[w.source],[w.use]])));
   $('out-wed-rule').textContent=pr(O.wedding_rule);
+  const PT=O.partners;$('out-partners-wrap').hidden=!(PT&&(PT.list||[]).length);
+  if(PT&&(PT.list||[]).length){
+    $('out-partners-title').textContent=PT.title;$('out-partners-about').textContent=pr(PT.about);$('out-partners-note').textContent=pr(PT.note);
+    const sel=$('out-partners-type'),types=[...new Set(PT.list.map(x=>x.type))].sort(),keep=sel.value;
+    sel.replaceChildren(el('option','All types'),...types.map(t=>el('option',t)));sel.options[0].value='';sel.value=types.includes(keep)?keep:'';
+    const draw=()=>{const list=PT.list.filter(x=>!sel.value||x.type===sel.value).sort((a,b)=>b.fit-a.fit||a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
+      $('out-partners-count').textContent=`${list.length} of ${PT.list.length}`;
+      $('out-partners').replaceChildren(...list.map(x=>{const tr=document.createElement('tr');
+        const name=el('td','');name.append(el('b',x.name));
+        const what=el('td',x.what);if(x.note){what.append(document.createElement('br'),el('span',x.note,'muted'));}
+        const src=el('td','');if(/^https:\/\//.test(x.url||'')){const a=el('a',x.source);a.href=x.url;a.target='_blank';a.rel='noopener';src.append(a);}else src.textContent=x.source||'';
+        tr.append(name,el('td',x.type),what,el('td',x.area||'—'),el('td',String(x.fit),'n'),src);return tr;}));};
+    sel.onchange=draw;draw();
+  }
   const R=O.referral;$('out-ref-link').hidden=!R||!R.link;
   if(R){
     $('out-ref-steps').replaceChildren(phase('Her friend',`${R.friend_discount_pct}% off`,'her first order, with a member\'s code'),phase(`Every ${R.every} friends who buy`,'A gift for the member',pr(`${R.gift}, or ${R.alt_pct}% off`)));
