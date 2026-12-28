@@ -9,7 +9,7 @@ Population figures come from the World Bank and refresh automatically every mont
 **Live dashboard:**
 
 - AWS: https://d23pe8lsq60j7w.cloudfront.net
-- GitHub Pages: https://kuhu14.github.io/petticoat-customer-finder/
+- GitHub Pages: https://kuhu14.github.io/petticoat-pulse/
 
 ## What the dashboard shows
 
@@ -276,6 +276,6 @@ Then set `CHAT_API_URL` in [site/index.html](site/index.html) to the Worker's ad
 
 ## Status
 
-- The dashboard is live on AWS (https://d23pe8lsq60j7w.cloudfront.net, `ap-south-1`, served through CloudFront) and on GitHub Pages (https://kuhu14.github.io/petticoat-customer-finder/). The data and the monthly refresh work on both.
+- The dashboard is live on AWS (https://d23pe8lsq60j7w.cloudfront.net, `ap-south-1`, served through CloudFront) and on GitHub Pages (https://kuhu14.github.io/petticoat-pulse/). The data and the monthly refresh work on both.
 - Both copies have the buyer filters (can afford it, shops online), the India price setting and the India state view. The AI chat answers from the same figures.
 - Both copies send chat questions to the AWS chat (https://cmn2s1fr5i.execute-api.ap-south-1.amazonaws.com), which asks Google Gemini.
