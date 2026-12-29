@@ -140,7 +140,7 @@
     {
       "iso3": "GBR",
       "connectors": [
-        0,
+        16,
         0,
         0,
         0,
@@ -164,7 +164,7 @@
     {
       "iso3": "CAN",
       "connectors": [
-        0,
+        16,
         0,
         0,
         0,
@@ -690,6 +690,338 @@
             "fit": 2,
             "source": "Manyavar",
             "url": "https://www.manyavar.com/en-ae/store-united-arab-emirates/dubai/manyavar-and-mohey-meena-bazar-VFPLKTMB",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "iso3": "GBR",
+        "note": "Check each one is still trading before contacting it. Most details come from directory profiles and one 2023 boutique guide. Few listings say they drape sarees, so ask. The main saree streets are Southall Broadway, Ealing Road in Wembley, Green Street in East Ham and Belgrave Road in Leicester.",
+        "list": [
+          {
+            "name": "Posh Planners",
+            "type": "Wedding planner",
+            "what": "Planner since 2005 with a team for Indian, Hindu, Gujarati, Punjabi and Sikh weddings",
+            "area": "Pinner, London",
+            "fit": 3,
+            "source": "Bridebook",
+            "url": "https://bridebook.com/uk/wedding-planners/posh-planners-pinner-greater-london-cs4XDMG4Rg",
+            "note": ""
+          },
+          {
+            "name": "Tania-Tapel Limited",
+            "type": "Wedding planner",
+            "what": "Planner and toastmaster since 1995, for Indian and destination weddings",
+            "area": "Leicestershire and Northamptonshire",
+            "fit": 3,
+            "source": "Bridebook",
+            "url": "https://app.bridebook.com/uk/wedding-planners-toastmasters-celebrants/tania-tapel-limited-leicestershire-northamptonshire-bbpYlLyBkY",
+            "note": ""
+          },
+          {
+            "name": "Bibi London",
+            "type": "Bridal boutique",
+            "what": "Bridal boutique that also offers full wedding planning",
+            "area": "Upminster, Essex",
+            "fit": 3,
+            "source": "Luxury London",
+            "url": "https://luxurylondon.co.uk/style/hers/best-indian-bridalwear-boutiques-london/",
+            "note": ""
+          },
+          {
+            "name": "Parul Jani (Parul's Saree Draping)",
+            "type": "Saree draping",
+            "what": "Saree draping for brides, families and celebrities, working with hair and make-up artists",
+            "area": "London",
+            "fit": 3,
+            "source": "Asian Voice",
+            "url": "https://www.asian-voice.com/Volumes/2024/30-March-2024/From-celebrities-to-brides-Parul-Jani%27s-expertise-in-crafting-timeless-saree-ensembles",
+            "note": "Gets clients through beauticians: a natural referral partner"
+          },
+          {
+            "name": "PKB London (Priti Khanna-Bassi)",
+            "type": "Make-up artist",
+            "what": "Indian bridal hair and make-up",
+            "area": "London",
+            "fit": 2,
+            "source": "Royal Bindi",
+            "url": "https://royalbindi.co.uk/asian-wedding-makeup-artists-london",
+            "note": "Saree draping not confirmed"
+          },
+          {
+            "name": "Farah Syed",
+            "type": "Make-up artist",
+            "what": "Asian bridal hair and make-up",
+            "area": "Romford, East London",
+            "fit": 2,
+            "source": "Bridebook",
+            "url": "https://bridebook.com/uk/wedding-beauty-hair-makeup/farah-syed-asian-bridal-make-up-artist-romford-greater-london-bbGX35rMYQ",
+            "note": "Saree draping not confirmed"
+          },
+          {
+            "name": "Make Up By Sahar",
+            "type": "Make-up artist",
+            "what": "Asian bridal make-up",
+            "area": "London",
+            "fit": 2,
+            "source": "Bridebook",
+            "url": "https://bridebook.com/uk/wedding-beauty-hair-makeup/make-up-by-sahar-london-greater-london-csmgbMjVyX",
+            "note": "Saree draping not confirmed"
+          },
+          {
+            "name": "Monga's",
+            "type": "Bridal boutique",
+            "what": "Bespoke Asian designer and bridal atelier",
+            "area": "Southall and Green Street, London",
+            "fit": 2,
+            "source": "Photos by Kishen",
+            "url": "https://photosbykishen.co.uk/best-asian-wedding-dress-shops",
+            "note": ""
+          },
+          {
+            "name": "Rangoli Textiles",
+            "type": "Saree and textile shop",
+            "what": "Textile shop on Ealing Road, the Gujarati shopping street",
+            "area": "Wembley, London",
+            "fit": 2,
+            "source": "MapQuest",
+            "url": "https://www.mapquest.com/gb/england/rangoli-textiles-797952118",
+            "note": "Directory listing only: stock not confirmed"
+          },
+          {
+            "name": "Manyavar & Mohey",
+            "type": "Ethnic wear chain",
+            "what": "Indian wedding wear chain with bridal sarees and lehengas",
+            "area": "Southall, London",
+            "fit": 2,
+            "source": "Manyavar store page",
+            "url": "https://manyavar.com/en-au/store-united-kingdom/london/manyavar-and-mohey-southall-VFPLSBSH",
+            "note": ""
+          },
+          {
+            "name": "Bridal Trunk by Divya",
+            "type": "Bridal boutique",
+            "what": "Boutique with about 60 Indian designer labels, sarees included",
+            "area": "Pinner, London",
+            "fit": 2,
+            "source": "Luxury London",
+            "url": "https://luxurylondon.co.uk/style/hers/best-indian-bridalwear-boutiques-london/",
+            "note": ""
+          },
+          {
+            "name": "Nikaza Asian Couture",
+            "type": "Bridal boutique",
+            "what": "Bridal designers and made-to-measure, sarees included",
+            "area": "Harrow, London",
+            "fit": 2,
+            "source": "Luxury London",
+            "url": "https://luxurylondon.co.uk/style/hers/best-indian-bridalwear-boutiques-london/",
+            "note": ""
+          },
+          {
+            "name": "Estie Couture",
+            "type": "Designer boutique",
+            "what": "Indian designers, including bridal lehengas and sarees",
+            "area": "Staines-upon-Thames",
+            "fit": 2,
+            "source": "Luxury London",
+            "url": "https://luxurylondon.co.uk/style/hers/best-indian-bridalwear-boutiques-london/",
+            "note": ""
+          },
+          {
+            "name": "Oorvi Desai",
+            "type": "Designer label",
+            "what": "Couturier with bridal and Indian wedding wear, from saris to lehengas",
+            "area": "Pinner, London",
+            "fit": 2,
+            "source": "Photos by Kishen",
+            "url": "https://photosbykishen.co.uk/best-asian-wedding-dress-shops",
+            "note": ""
+          },
+          {
+            "name": "Seema M",
+            "type": "Designer boutique",
+            "what": "Bespoke Indian bridalwear",
+            "area": "Isleworth, London",
+            "fit": 1,
+            "source": "Luxury London",
+            "url": "https://luxurylondon.co.uk/style/hers/best-indian-bridalwear-boutiques-london/",
+            "note": ""
+          },
+          {
+            "name": "Pernia's Pop-Up Shop",
+            "type": "Designer boutique",
+            "what": "Multi-designer Indian bridal and fashion boutique",
+            "area": "Mayfair, London",
+            "fit": 1,
+            "source": "Luxury London",
+            "url": "https://luxurylondon.co.uk/style/hers/best-indian-bridalwear-boutiques-london/",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "iso3": "CAN",
+        "note": "Check each one is still trading before contacting it. Most details come from search listings of directory pages, which couldn't be read directly, and the Surrey shops come from a 2023 guide. The main saree areas are Gerrard India Bazaar in Toronto, Scarborough, Brampton and 128th Street in Surrey.",
+        "list": [
+          {
+            "name": "Dash Events & Co.",
+            "type": "Wedding planner",
+            "what": "Planning for South Asian, fusion and destination weddings",
+            "area": "Brampton",
+            "fit": 3,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-planning/dash-events-&-co--e9392",
+            "note": "\"Leading\" is its own claim"
+          },
+          {
+            "name": "Shaadi Bells Planning",
+            "type": "Wedding planner",
+            "what": "Planning for South Asian and fusion weddings",
+            "area": "Toronto",
+            "fit": 3,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-planning/shaadi-bells-planning--e31921",
+            "note": ""
+          },
+          {
+            "name": "Biji Planners",
+            "type": "Wedding planner",
+            "what": "Cultural events and wedding planning",
+            "area": "Brampton",
+            "fit": 2,
+            "source": "Wedding Hero",
+            "url": "https://weddinghero.ca/wedding-planner/brampton/biji-planners",
+            "note": ""
+          },
+          {
+            "name": "Indian Destination Weddings (Gaba Travel)",
+            "type": "Wedding planner",
+            "what": "Brand focused on South Asian destination weddings",
+            "area": "Surrey, BC",
+            "fit": 2,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-planning/indian-destination-weddings--e81698",
+            "note": "Destination weddings: check whether it handles local events"
+          },
+          {
+            "name": "Beauty by Meet",
+            "type": "Make-up and saree draping",
+            "what": "South Asian bridal make-up, saree draping and dupatta setting",
+            "area": "Brampton and Mississauga",
+            "fit": 3,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-makeup/beauty-by-meet--e21506/photos/0",
+            "note": ""
+          },
+          {
+            "name": "MasudaFace",
+            "type": "Make-up and saree draping",
+            "what": "Bridal make-up with saree ironing, pleating and draping",
+            "area": "Mississauga and the GTA",
+            "fit": 3,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-makeup/masudaface--e15519/details",
+            "note": ""
+          },
+          {
+            "name": "MODYXGLAM",
+            "type": "Make-up and saree draping",
+            "what": "Bridal hair and make-up with saree pleating",
+            "area": "Mississauga and the GTA",
+            "fit": 3,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-makeup/modyglam--e53845/details",
+            "note": ""
+          },
+          {
+            "name": "Matryoshka Artistry",
+            "type": "Make-up artist",
+            "what": "Mobile hair and make-up for South Asian brides",
+            "area": "Toronto",
+            "fit": 2,
+            "source": "WeddingWire Canada",
+            "url": "https://weddingwire.ca/wedding-hair/matryoshka-artistry--e7885",
+            "note": ""
+          },
+          {
+            "name": "IRIS Beauti Studio",
+            "type": "Make-up artist",
+            "what": "Bridal beauty for South Asian weddings",
+            "area": "Greater Toronto Area",
+            "fit": 2,
+            "source": "WeddingWire Canada",
+            "url": "https://www.weddingwire.ca/wedding-makeup/iris-beauti-studio--e9104/details",
+            "note": ""
+          },
+          {
+            "name": "Chandan Fashion",
+            "type": "Bridal boutique",
+            "what": "Bridal and party wear for over 30 years",
+            "area": "Gerrard India Bazaar, Toronto",
+            "fit": 2,
+            "source": "WeddingWire Canada",
+            "url": "https://weddingwire.ca/wedding-dresses/chandan-fashion--e23567",
+            "note": "CBC calls it a landmark of Gerrard India Bazaar"
+          },
+          {
+            "name": "Neelam Silk",
+            "type": "Saree shop",
+            "what": "Silk, Kanjivaram and cut-work sarees, and wedding wear",
+            "area": "Gerrard India Bazaar, Toronto",
+            "fit": 3,
+            "source": "Culture Trip",
+            "url": "https://theculturetrip.com/north-america/canada/toronto/articles/top-10-shops-in-torontos-little-india",
+            "note": ""
+          },
+          {
+            "name": "Ambiha Silk",
+            "type": "Saree shop",
+            "what": "Silk saree shop",
+            "area": "GTA Square Mall, Scarborough",
+            "fit": 3,
+            "source": "Shopping Canada",
+            "url": "https://www.shopping-canada.com/shopping-malls-centers/ontario/scarborough/gta-square-mall/ambiha-silk",
+            "note": "Directory listing only: stock not confirmed"
+          },
+          {
+            "name": "Milleniums Sarees",
+            "type": "Saree shop",
+            "what": "Saree shop",
+            "area": "GTA Square Mall, Scarborough",
+            "fit": 3,
+            "source": "Shopping Canada",
+            "url": "https://www.shopping-canada.com/shopping-malls-centers/ontario/scarborough/gta-square-mall/milleniums-sarees",
+            "note": "Directory listing only: stock not confirmed"
+          },
+          {
+            "name": "Frontier Cloth House",
+            "type": "Saree and textile shop",
+            "what": "High-end South Asian wear for about 50 years",
+            "area": "Surrey, BC",
+            "fit": 2,
+            "source": "Daily Hive",
+            "url": "https://dailyhive.com/vancouver/south-asian-wedding-outfit-shopping",
+            "note": ""
+          },
+          {
+            "name": "Guru Bazaar",
+            "type": "Bridal boutique",
+            "what": "Bridal wear, unstitched suits and sarees",
+            "area": "Surrey, BC",
+            "fit": 2,
+            "source": "Daily Hive",
+            "url": "https://dailyhive.com/vancouver/south-asian-wedding-outfit-shopping",
+            "note": ""
+          },
+          {
+            "name": "Manyavar & Mohey",
+            "type": "Ethnic wear chain",
+            "what": "Indian wedding wear chain with bridal sarees and lehengas",
+            "area": "Surrey, BC",
+            "fit": 2,
+            "source": "Manyavar store page",
+            "url": "https://www.manyavar.com/en-au/store-canada/vancouver/manyavar-and-mohey-surrey-VFPLBCVS",
             "note": ""
           }
         ]
