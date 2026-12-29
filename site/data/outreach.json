@@ -116,7 +116,7 @@
     {
       "iso3": "MYS",
       "connectors": [
-        0,
+        9,
         0,
         0,
         0,
@@ -128,7 +128,7 @@
     {
       "iso3": "ARE",
       "connectors": [
-        0,
+        13,
         0,
         0,
         0,
@@ -253,210 +253,446 @@
     "link": "referral.html"
   },
   "partners": {
-    "iso3": "SGP",
-    "title": "Singapore: wedding partners to approach",
-    "about": "Businesses that serve Indian weddings in Singapore, found in public listings and articles in December 2026. Fit is how closely each serves saree-wearing brides and families (3 = closely). Reach and access aren't known yet: add them in the private tracker to get each priority score.",
-    "note": "Check each one is still trading before contacting it, and contact businesses one at a time through their own published channels. The make-up artists come from one curated list, not independent reviews.",
-    "list": [
+    "title": "Wedding partners to approach",
+    "about": "Businesses that serve Indian weddings, found in public listings and articles in December 2026. Fit is how closely each serves saree-wearing brides and families (3 = closely). Reach and access aren't known yet: add them in the private tracker to get each priority score.",
+    "countries": [
       {
-        "name": "Impressario Inc",
-        "type": "Wedding planner",
-        "what": "Plans Indian weddings, mostly at gurdwaras and Hindu temples",
-        "area": "—",
-        "fit": 3,
-        "source": "WeddingSutra, Nov 2018",
-        "url": "https://weddingsutra.com/blog/weaving-wonder-into-weddings-impressario-inc-on-indian-nuptials-in-singapore",
-        "note": "Source is from 2018: check it is still active"
+        "iso3": "SGP",
+        "note": "Check each one is still trading before contacting it, and contact businesses one at a time through their own published channels. The make-up artists come from one curated list, not independent reviews.",
+        "list": [
+          {
+            "name": "Impressario Inc",
+            "type": "Wedding planner",
+            "what": "Plans Indian weddings, mostly at gurdwaras and Hindu temples",
+            "area": "—",
+            "fit": 3,
+            "source": "WeddingSutra, Nov 2018",
+            "url": "https://weddingsutra.com/blog/weaving-wonder-into-weddings-impressario-inc-on-indian-nuptials-in-singapore",
+            "note": "Source is from 2018: check it is still active"
+          },
+          {
+            "name": "Alangkaar",
+            "type": "Wedding decor",
+            "what": "Custom Indian wedding decor and styling",
+            "area": "—",
+            "fit": 3,
+            "source": "Alangkaar's own blog, Jun 2026",
+            "url": "https://alangkaar.blogspot.com/2026/06/indian-wedding-decor-singapore-creating.html",
+            "note": "Promotional page: confirm what they do"
+          },
+          {
+            "name": "Rosette Designs & Co.",
+            "type": "Wedding planner",
+            "what": "Event styling and wedding planning since 2013; not Indian-focused",
+            "area": "Ubi",
+            "fit": 1,
+            "source": "Honeycombers, Jun 2026",
+            "url": "https://thehoneycombers.com/singapore/wedding-planners-in-singapore/",
+            "note": ""
+          },
+          {
+            "name": "MakeupBySharmi",
+            "type": "Make-up and saree draping",
+            "what": "Temple wedding and solemnisation make-up; saree draping and pre-pleating",
+            "area": "—",
+            "fit": 3,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Tasfia Beauty",
+            "type": "Make-up and saree draping",
+            "what": "South and North Indian bridal make-up; saree and dupatta draping",
+            "area": "—",
+            "fit": 3,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Beauty by Niv",
+            "type": "Make-up and saree draping",
+            "what": "Make-up, hair and saree draping for brides and the bridal party",
+            "area": "—",
+            "fit": 3,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Makeupbyroxx",
+            "type": "Make-up artist",
+            "what": "South Indian bridal make-up, receptions and engagements",
+            "area": "—",
+            "fit": 3,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "MakeoverbyDHARSH",
+            "type": "Make-up artist",
+            "what": "Temple weddings, receptions, engagements and bangle ceremonies",
+            "area": "—",
+            "fit": 3,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Makeup By Rashidah Jones",
+            "type": "Make-up and saree draping",
+            "what": "Bridal make-up and hair; sari and hijab draping",
+            "area": "—",
+            "fit": 2,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Luxx.beauty",
+            "type": "Make-up artist",
+            "what": "Bridal, wedding-guest and bangle ceremony make-up",
+            "area": "—",
+            "fit": 2,
+            "source": "SingaporeBrides, Jun 2026",
+            "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
+            "note": ""
+          },
+          {
+            "name": "StyleMart",
+            "type": "Bridal boutique",
+            "what": "Sarees, lehengas and embroidered bridal sarees; on the national heritage business registry",
+            "area": "Selegie Road",
+            "fit": 3,
+            "source": "Guidesify, Jun 2024",
+            "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Jinder's (Studio J by Jinders)",
+            "type": "Bridal boutique",
+            "what": "Indian bridal wear since 1995: sarees, lehengas, made-to-measure, sizes up to 5XL",
+            "area": "Little India",
+            "fit": 3,
+            "source": "Perfect Weddings",
+            "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+            "note": ""
+          },
+          {
+            "name": "Dakshaini Silks",
+            "type": "Saree shop and tailor",
+            "what": "Tailored saris and blouses since 1992; on the national heritage business registry",
+            "area": "Little India",
+            "fit": 3,
+            "source": "National Heritage Board",
+            "url": "https://www.nhb.gov.sg/what-we-do/our-work/sector-development/heritage-businesses/sg-heritage-business-registry/little-india/dakshaini-silks-pte-ltd",
+            "note": "Stitches blouses: a natural place to offer petticoats"
+          },
+          {
+            "name": "Parvathi Sarees",
+            "type": "Saree shop",
+            "what": "Sarees, bridal blouses, petticoats and jewellery",
+            "area": "Serangoon Road",
+            "fit": 3,
+            "source": "Guidesify, Jun 2024",
+            "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
+            "note": "Already sells petticoats: a stockist or a competitor"
+          },
+          {
+            "name": "Saree Centre",
+            "type": "Saree shop",
+            "what": "Sarees, lehengas and salwar kameez, with customisation",
+            "area": "Serangoon Road",
+            "fit": 3,
+            "source": "Guidesify, Jun 2024",
+            "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Urban Sarees",
+            "type": "Bridal boutique",
+            "what": "North and South Indian designer and boutique wear, bridal and daily, since 2010",
+            "area": "—",
+            "fit": 3,
+            "source": "Perfect Weddings",
+            "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+            "note": ""
+          },
+          {
+            "name": "Saheli Bridal House",
+            "type": "Bridal boutique",
+            "what": "Rents bridal outfits and accessories; North and South Indian make-up and hair",
+            "area": "—",
+            "fit": 3,
+            "source": "Perfect Weddings",
+            "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+            "note": ""
+          },
+          {
+            "name": "Mélange Singapore",
+            "type": "Designer boutique",
+            "what": "Indian designer wear from established and new designers, since 2015",
+            "area": "—",
+            "fit": 3,
+            "source": "TheSmartLocal",
+            "url": "https://thesmartlocal.com/read/sarees-online-singapore/",
+            "note": ""
+          },
+          {
+            "name": "Sarees.sg",
+            "type": "Online label",
+            "what": "Indian and fusion fashion online",
+            "area": "Online",
+            "fit": 2,
+            "source": "Perfect Weddings",
+            "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
+            "note": ""
+          },
+          {
+            "name": "Ekana Label",
+            "type": "Designer label",
+            "what": "Saris with Mughal art printed on the pallu; maternity-friendly wear",
+            "area": "—",
+            "fit": 2,
+            "source": "TheSmartLocal",
+            "url": "https://thesmartlocal.com/read/sarees-online-singapore/",
+            "note": ""
+          }
+        ]
       },
       {
-        "name": "Alangkaar",
-        "type": "Wedding decor",
-        "what": "Custom Indian wedding decor and styling",
-        "area": "—",
-        "fit": 3,
-        "source": "Alangkaar's own blog, Jun 2026",
-        "url": "https://alangkaar.blogspot.com/2026/06/indian-wedding-decor-singapore-creating.html",
-        "note": "Promotional page: confirm what they do"
+        "iso3": "MYS",
+        "note": "Check each one is still trading before contacting it. Two planners are credited on a single wedding, and the make-up artists come from one 2023 shopping-site guide. Kuala Lumpur's Brickfields is the main area for saree shops.",
+        "list": [
+          {
+            "name": "Pathway Events",
+            "type": "Wedding planner",
+            "what": "Planning and decor for an Indian (Malayalee and Sindhi) wedding in Kuala Lumpur",
+            "area": "Kuala Lumpur",
+            "fit": 3,
+            "source": "WeddingSutra",
+            "url": "https://weddingsutra.com/real-weddings/destination-weddings/nithya-and-naveen-kuala-lumpur-malaysia",
+            "note": "Credited on one wedding; check where they are based"
+          },
+          {
+            "name": "Desi Events",
+            "type": "Wedding planner",
+            "what": "Planning and decor for the same Kuala Lumpur Indian wedding",
+            "area": "Kuala Lumpur",
+            "fit": 3,
+            "source": "WeddingSutra",
+            "url": "https://weddingsutra.com/real-weddings/destination-weddings/nithya-and-naveen-kuala-lumpur-malaysia",
+            "note": "Credited on one wedding; check where they are based"
+          },
+          {
+            "name": "InterContinental Kuala Lumpur",
+            "type": "Wedding venue",
+            "what": "Offers an Indian wedding package",
+            "area": "Kuala Lumpur",
+            "fit": 2,
+            "source": "InterContinental Kuala Lumpur",
+            "url": "https://kualalumpur.intercontinental.com/packages/indian-wedding-package",
+            "note": "Hotel wedding teams can suggest a kit to their couples"
+          },
+          {
+            "name": "Four Seasons Kuala Lumpur",
+            "type": "Wedding venue",
+            "what": "Offers an Indian wedding package",
+            "area": "Kuala Lumpur",
+            "fit": 2,
+            "source": "Four Seasons Kuala Lumpur",
+            "url": "https://www.fourseasons.com/kualalumpur/weddings/packages/indian-grandeur/",
+            "note": "Hotel wedding teams can suggest a kit to their couples"
+          },
+          {
+            "name": "Blush Beauty Beyond",
+            "type": "Make-up and saree draping",
+            "what": "Indian bridal make-up, hair, saree draping and accessories; a husband-and-wife team",
+            "area": "—",
+            "fit": 3,
+            "source": "Shopee Malaysia blog, Jan 2023",
+            "url": "https://shopee.com.my/blog/bridal-makeup-artist-malaysia/",
+            "note": ""
+          },
+          {
+            "name": "Ardana Haran",
+            "type": "Make-up artist",
+            "what": "Indian bridal looks matched to the saree and pallu",
+            "area": "—",
+            "fit": 3,
+            "source": "Shopee Malaysia blog, Jan 2023",
+            "url": "https://shopee.com.my/blog/bridal-makeup-artist-malaysia/",
+            "note": ""
+          },
+          {
+            "name": "Yeshan Sarees",
+            "type": "Saree label and boutique",
+            "what": "Malaysian saree label with its own manufacturing in India: Banarasi, Maheshwari, Bengal handlooms and South Indian classics",
+            "area": "Pavilion Bukit Jalil, Kuala Lumpur",
+            "fit": 3,
+            "source": "Vulcan Post, Jun 2024 (sponsored)",
+            "url": "https://vulcanpost.com/860747/yeshan-sarees-indian-ethic-wear-pavilion-bukit-jalil",
+            "note": ""
+          },
+          {
+            "name": "Sonali Store",
+            "type": "Saree shop",
+            "what": "Textile emporium for the South Indian market: sarees, lehengas and salwar kameez",
+            "area": "Brickfields, Kuala Lumpur",
+            "fit": 3,
+            "source": "Penang Travel Tips",
+            "url": "https://penang-traveltips.com/malaysia/kuala-lumpur/sonali-store.htm",
+            "note": "Directory listing: check it is still trading"
+          },
+          {
+            "name": "Indya",
+            "type": "Ethnic wear chain",
+            "what": "Indian ethnic and fusion wear chain with a store in Brickfields",
+            "area": "Brickfields, Kuala Lumpur",
+            "fit": 2,
+            "source": "Varnam Malaysia",
+            "url": "https://varnam.my/67515/indya-an-international-brand-of-ethnic-and-fusion-wear-launched-its-first-store-in-malaysia",
+            "note": ""
+          }
+        ]
       },
       {
-        "name": "Rosette Designs & Co.",
-        "type": "Wedding planner",
-        "what": "Event styling and wedding planning since 2013; not Indian-focused",
-        "area": "Ubi",
-        "fit": 1,
-        "source": "Honeycombers, Jun 2026",
-        "url": "https://thehoneycombers.com/singapore/wedding-planners-in-singapore/",
-        "note": ""
-      },
-      {
-        "name": "MakeupBySharmi",
-        "type": "Make-up and saree draping",
-        "what": "Temple wedding and solemnisation make-up; saree draping and pre-pleating",
-        "area": "—",
-        "fit": 3,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Tasfia Beauty",
-        "type": "Make-up and saree draping",
-        "what": "South and North Indian bridal make-up; saree and dupatta draping",
-        "area": "—",
-        "fit": 3,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Beauty by Niv",
-        "type": "Make-up and saree draping",
-        "what": "Make-up, hair and saree draping for brides and the bridal party",
-        "area": "—",
-        "fit": 3,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Makeupbyroxx",
-        "type": "Make-up artist",
-        "what": "South Indian bridal make-up, receptions and engagements",
-        "area": "—",
-        "fit": 3,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "MakeoverbyDHARSH",
-        "type": "Make-up artist",
-        "what": "Temple weddings, receptions, engagements and bangle ceremonies",
-        "area": "—",
-        "fit": 3,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Makeup By Rashidah Jones",
-        "type": "Make-up and saree draping",
-        "what": "Bridal make-up and hair; sari and hijab draping",
-        "area": "—",
-        "fit": 2,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Luxx.beauty",
-        "type": "Make-up artist",
-        "what": "Bridal, wedding-guest and bangle ceremony make-up",
-        "area": "—",
-        "fit": 2,
-        "source": "SingaporeBrides, Jun 2026",
-        "url": "https://singaporebrides.com/featured/indian-bridal-make-up-artists-singapore/",
-        "note": ""
-      },
-      {
-        "name": "StyleMart",
-        "type": "Bridal boutique",
-        "what": "Sarees, lehengas and embroidered bridal sarees; on the national heritage business registry",
-        "area": "Selegie Road",
-        "fit": 3,
-        "source": "Guidesify, Jun 2024",
-        "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Jinder's (Studio J by Jinders)",
-        "type": "Bridal boutique",
-        "what": "Indian bridal wear since 1995: sarees, lehengas, made-to-measure, sizes up to 5XL",
-        "area": "Little India",
-        "fit": 3,
-        "source": "Perfect Weddings",
-        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
-        "note": ""
-      },
-      {
-        "name": "Dakshaini Silks",
-        "type": "Saree shop and tailor",
-        "what": "Tailored saris and blouses since 1992; on the national heritage business registry",
-        "area": "Little India",
-        "fit": 3,
-        "source": "National Heritage Board",
-        "url": "https://www.nhb.gov.sg/what-we-do/our-work/sector-development/heritage-businesses/sg-heritage-business-registry/little-india/dakshaini-silks-pte-ltd",
-        "note": "Stitches blouses: a natural place to offer petticoats"
-      },
-      {
-        "name": "Parvathi Sarees",
-        "type": "Saree shop",
-        "what": "Sarees, bridal blouses, petticoats and jewellery",
-        "area": "Serangoon Road",
-        "fit": 3,
-        "source": "Guidesify, Jun 2024",
-        "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
-        "note": "Already sells petticoats: a stockist or a competitor"
-      },
-      {
-        "name": "Saree Centre",
-        "type": "Saree shop",
-        "what": "Sarees, lehengas and salwar kameez, with customisation",
-        "area": "Serangoon Road",
-        "fit": 3,
-        "source": "Guidesify, Jun 2024",
-        "url": "https://guidesify.com/where-to-find-traditional-indian-wear-for-weddings-in-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Urban Sarees",
-        "type": "Bridal boutique",
-        "what": "North and South Indian designer and boutique wear, bridal and daily, since 2010",
-        "area": "—",
-        "fit": 3,
-        "source": "Perfect Weddings",
-        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
-        "note": ""
-      },
-      {
-        "name": "Saheli Bridal House",
-        "type": "Bridal boutique",
-        "what": "Rents bridal outfits and accessories; North and South Indian make-up and hair",
-        "area": "—",
-        "fit": 3,
-        "source": "Perfect Weddings",
-        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
-        "note": ""
-      },
-      {
-        "name": "Mélange Singapore",
-        "type": "Designer boutique",
-        "what": "Indian designer wear from established and new designers, since 2015",
-        "area": "—",
-        "fit": 3,
-        "source": "TheSmartLocal",
-        "url": "https://thesmartlocal.com/read/sarees-online-singapore/",
-        "note": ""
-      },
-      {
-        "name": "Sarees.sg",
-        "type": "Online label",
-        "what": "Indian and fusion fashion online",
-        "area": "Online",
-        "fit": 2,
-        "source": "Perfect Weddings",
-        "url": "https://www.perfectweddings.sg/top-5-indian-wedding-dress-boutiques-in-singapore",
-        "note": ""
-      },
-      {
-        "name": "Ekana Label",
-        "type": "Designer label",
-        "what": "Saris with Mughal art printed on the pallu; maternity-friendly wear",
-        "area": "—",
-        "fit": 2,
-        "source": "TheSmartLocal",
-        "url": "https://thesmartlocal.com/read/sarees-online-singapore/",
-        "note": ""
+        "iso3": "ARE",
+        "note": "These sites blocked automated reading, so details come from search listings of their pages: confirm each one directly. Most planner details are self-described in paid directory profiles. Meena Bazaar in Bur Dubai is the main area for saree shops.",
+        "list": [
+          {
+            "name": "Vivaah Weddings (Vivaah Celebrations)",
+            "type": "Wedding planner",
+            "what": "End-to-end planning of South Asian destination weddings",
+            "area": "Dubai",
+            "fit": 3,
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/friday/friday-partner/vivaah-weddings-crafting-excellence-in-destination-wedding-planning-1.1695820595576",
+            "note": "Listed under both names: may be one business"
+          },
+          {
+            "name": "The Wedding Trunk",
+            "type": "Wedding planner",
+            "what": "Indian luxury wedding planner expanding into Dubai and Abu Dhabi",
+            "area": "Dubai and Abu Dhabi",
+            "fit": 3,
+            "source": "Khaleej Times",
+            "url": "https://www.khaleejtimes.com/kt-network/indian-luxury-wedding-brand-the-wedding-trunk-enters-uaes-growing-destination-wedding-market",
+            "note": ""
+          },
+          {
+            "name": "Ikigaii Planners",
+            "type": "Wedding planner",
+            "what": "Wedding planning and management for destination weddings",
+            "area": "Dubai",
+            "fit": 3,
+            "source": "WeddingSutra",
+            "url": "https://www.weddingsutra.com/vendor/ikigaii-planners/",
+            "note": ""
+          },
+          {
+            "name": "Planning Flavors",
+            "type": "Wedding planner",
+            "what": "Indian wedding planner with 12 years of experience",
+            "area": "Dubai",
+            "fit": 3,
+            "source": "Arabia Weddings",
+            "url": "https://www.arabiaweddings.com/tips/top-indian-wedding-planners-dubai",
+            "note": ""
+          },
+          {
+            "name": "Designer Events Inc",
+            "type": "Wedding planner",
+            "what": "Wedding planning and decor design",
+            "area": "Dubai",
+            "fit": 2,
+            "source": "WedMeGood",
+            "url": "https://www.wedmegood.com/profile/Designer-Events-Inc-9571",
+            "note": ""
+          },
+          {
+            "name": "Anushree Makkar",
+            "type": "Make-up and saree draping",
+            "what": "Bridal, engagement and family make-up, with draping",
+            "area": "Dubai",
+            "fit": 3,
+            "source": "WedMeGood",
+            "url": "https://www.wedmegood.com/profile/Udaipur-Makeup-Artist-Anushree-Makkar-25316329",
+            "note": ""
+          },
+          {
+            "name": "Nehaa Shah",
+            "type": "Make-up artist",
+            "what": "Bridal make-up made to last in the heat",
+            "area": "Dubai",
+            "fit": 2,
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/friday/friday-bride/dubai-make-up-artist-nehaa-shah-redefines-bridal-beauty-with-soft-glam-elegance-1.500703402",
+            "note": ""
+          },
+          {
+            "name": "Regal Fabrics",
+            "type": "Saree shop",
+            "what": "One of the best-known saree shops in Meena Bazaar",
+            "area": "Meena Bazaar, Bur Dubai",
+            "fit": 3,
+            "source": "Bayut",
+            "url": "https://www.bayut.com/mybayut/shops-meena-bazaar-dubai/",
+            "note": "Guides give two addresses: check before visiting"
+          },
+          {
+            "name": "Bawree",
+            "type": "Bridal boutique",
+            "what": "Traditional Indian wedding outfits, salwar suits and kurtis",
+            "area": "Meena Bazaar, Bur Dubai",
+            "fit": 3,
+            "source": "Bayut",
+            "url": "https://www.bayut.com/mybayut/shops-meena-bazaar-dubai/",
+            "note": ""
+          },
+          {
+            "name": "Ghunghat",
+            "type": "Bridal boutique",
+            "what": "Ethnic and bridal wear: lehengas, sarees, gowns",
+            "area": "Meena Bazaar, Bur Dubai",
+            "fit": 3,
+            "source": "Bayut",
+            "url": "https://www.bayut.com/mybayut/shops-meena-bazaar-dubai/",
+            "note": ""
+          },
+          {
+            "name": "Dimple Fashion",
+            "type": "Wholesaler and retailer",
+            "what": "Wholesale and retail bridal wear, sarees and readymade traditional dress",
+            "area": "Meena Bazaar, Bur Dubai",
+            "fit": 3,
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/business/corporate-news/dimple-fashion-launches-its-latest-showroom-at-meena-bazaar-bur-dubai-1.1673858227462",
+            "note": "A wholesaler: could stock petticoats for other shops"
+          },
+          {
+            "name": "Handloom House",
+            "type": "Saree and textile shop",
+            "what": "Indian handloom textiles",
+            "area": "UAE",
+            "fit": 2,
+            "source": "Khaleej Times",
+            "url": "https://www.khaleejtimes.com/supplements/handloom-house-bringing-the-beauty-and-richness-of-indian-craftsmanship-to-the-uae",
+            "note": ""
+          },
+          {
+            "name": "Manyavar & Mohey",
+            "type": "Ethnic wear chain",
+            "what": "Bridal lehengas and sarees; an Indian chain",
+            "area": "Meena Bazaar, Bur Dubai",
+            "fit": 2,
+            "source": "Manyavar",
+            "url": "https://www.manyavar.com/en-ae/store-united-arab-emirates/dubai/manyavar-and-mohey-meena-bazar-VFPLKTMB",
+            "note": ""
+          }
+        ]
       }
     ]
   }

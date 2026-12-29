@@ -194,7 +194,7 @@ footer{font-size:12px;color:var(--muted)}
 <div id="out-partners-wrap" hidden>
 <h3 id="out-partners-title"></h3>
 <p class="muted" id="out-partners-about"></p>
-<div class="row" style="justify-content:flex-start;margin-top:8px"><label for="out-partners-type" class="muted" style="margin:0">Show</label><select id="out-partners-type"></select><span class="muted" id="out-partners-count"></span></div>
+<div class="row" style="justify-content:flex-start;margin-top:8px"><label for="out-partners-country" class="muted" style="margin:0">Country</label><select id="out-partners-country"></select><label for="out-partners-type" class="muted" style="margin:0">Show</label><select id="out-partners-type"></select><span class="muted" id="out-partners-count"></span></div>
 <div class="table-wrap"><table><thead><tr><th>Business</th><th>Type</th><th>What they do</th><th>Area</th><th class="n">Fit</th><th>Found in</th></tr></thead><tbody id="out-partners"></tbody></table></div>
 <p class="muted" id="out-partners-note"></p>
 <h3>Where to find more</h3>
@@ -404,19 +404,24 @@ function renderOutreach(){
   $('out-track-note').textContent=pr(O.tracker_note);
   $('out-wed').replaceChildren(...(O.wedding_sources||[]).map(w=>row([[w.what],[w.source],[w.use]])));
   $('out-wed-rule').textContent=pr(O.wedding_rule);
-  const PT=O.partners;$('out-partners-wrap').hidden=!(PT&&(PT.list||[]).length);
-  if(PT&&(PT.list||[]).length){
-    $('out-partners-title').textContent=PT.title;$('out-partners-about').textContent=pr(PT.about);$('out-partners-note').textContent=pr(PT.note);
-    const sel=$('out-partners-type'),types=[...new Set(PT.list.map(x=>x.type))].sort(),keep=sel.value;
-    sel.replaceChildren(el('option','All types'),...types.map(t=>el('option',t)));sel.options[0].value='';sel.value=types.includes(keep)?keep:'';
-    const draw=()=>{const list=PT.list.filter(x=>!sel.value||x.type===sel.value).sort((a,b)=>b.fit-a.fit||a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
-      $('out-partners-count').textContent=`${list.length} of ${PT.list.length}`;
+  // Wedding partners by country: a country menu, then a type menu.
+  const PT=O.partners,PC=((PT&&PT.countries)||[]).filter(c=>(c.list||[]).length);$('out-partners-wrap').hidden=!PC.length;
+  if(PC.length){
+    $('out-partners-title').textContent=PT.title;$('out-partners-about').textContent=pr(PT.about);
+    const cs=$('out-partners-country'),ts=$('out-partners-type'),keepC=cs.value;
+    cs.replaceChildren(...PC.map(c=>{const op=el('option',`${NAMES[c.iso3]||c.iso3} (${c.list.length})`);op.value=c.iso3;return op;}));
+    cs.value=PC.some(c=>c.iso3===keepC)?keepC:PC[0].iso3;
+    const fillTypes=()=>{const C=PC.find(c=>c.iso3===cs.value),keep=ts.value,types=[...new Set(C.list.map(x=>x.type))].sort();
+      ts.replaceChildren(el('option','All types'),...types.map(t=>el('option',t)));ts.options[0].value='';ts.value=types.includes(keep)?keep:'';};
+    const draw=()=>{const C=PC.find(c=>c.iso3===cs.value);$('out-partners-note').textContent=pr(C.note);
+      const list=C.list.filter(x=>!ts.value||x.type===ts.value).sort((a,b)=>b.fit-a.fit||a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
+      $('out-partners-count').textContent=`${list.length} of ${C.list.length} in ${the(C.iso3)}`;
       $('out-partners').replaceChildren(...list.map(x=>{const tr=document.createElement('tr');
         const name=el('td','');name.append(el('b',x.name));
         const what=el('td',x.what);if(x.note){what.append(document.createElement('br'),el('span',x.note,'muted'));}
         const src=el('td','');if(/^https:\/\//.test(x.url||'')){const a=el('a',x.source);a.href=x.url;a.target='_blank';a.rel='noopener';src.append(a);}else src.textContent=x.source||'';
         tr.append(name,el('td',x.type),what,el('td',x.area||'—'),el('td',String(x.fit),'n'),src);return tr;}));};
-    sel.onchange=draw;draw();
+    fillTypes();cs.onchange=()=>{ts.value='';fillTypes();draw();};ts.onchange=draw;draw();
   }
   const R=O.referral;$('out-ref-link').hidden=!R||!R.link;
   if(R){
