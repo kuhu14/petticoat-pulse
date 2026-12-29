@@ -92,7 +92,7 @@
     {
       "iso3": "IND",
       "connectors": [
-        0,
+        20,
         0,
         0,
         0,
@@ -188,7 +188,7 @@
     {
       "iso3": "NZL",
       "connectors": [
-        0,
+        11,
         0,
         0,
         0,
@@ -256,6 +256,212 @@
     "title": "Wedding partners to approach",
     "about": "Businesses that serve Indian weddings, found in public listings and articles in December 2026. Fit is how closely each serves saree-wearing brides and families (3 = closely). Reach and access aren't known yet: add them in the private tracker to get each priority score.",
     "countries": [
+      {
+        "iso3": "IND",
+        "note": "India is the home market, so this is a starting set, not a full list. The drapers come from one 2024 Brides Today list, and most of its entries give no city. The saree houses are national chains, so approach them about stocking petticoats, not referrals. One celebrity draper sometimes drapes over skirts or jeans instead of a petticoat, so ask drapers what they use.",
+        "list": [
+          {
+            "name": "Dolly Jain",
+            "type": "Saree draping",
+            "what": "Celebrity bridal saree draper with hundreds of drape styles",
+            "area": "Kolkata, works India-wide and abroad",
+            "fit": 3,
+            "source": "The National",
+            "url": "https://www.thenationalnews.com/lifestyle/fashion/2022/06/27/meet-the-sari-draper-styling-bollywood-brides-from-alia-bhatt-to-deepika-padukone",
+            "note": "Sometimes drapes over skirts or jeans instead of a petticoat: worth a conversation"
+          },
+          {
+            "name": "Kalpana Shah",
+            "type": "Saree draping",
+            "what": "Saree draper who has draped Bollywood actors",
+            "area": "City not given",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "Thivyan Jayareuben",
+            "type": "Saree draping",
+            "what": "Saree draper who runs draping workshops",
+            "area": "City not given",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": "Workshops could teach petticoat fit"
+          },
+          {
+            "name": "Keertana",
+            "type": "Saree draping",
+            "what": "Comfortable, modern bridal drapes",
+            "area": "Chennai",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "Hetal Gami",
+            "type": "Saree draping",
+            "what": "Personalised bridal drapes",
+            "area": "City not given",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "Pragati Mankumbare",
+            "type": "Saree draping",
+            "what": "Traditional and modern drapes; has styled celebrity brides",
+            "area": "City not given",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "Mayuri Biyani",
+            "type": "Saree draping",
+            "what": "Saree draper who styles sarees with pants, jackets and belts",
+            "area": "City not given",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "Archana Mantri",
+            "type": "Make-up and saree draping",
+            "what": "Make-up artist and saree draper",
+            "area": "City not given",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "Shubhangi (Saree Draping Nashik)",
+            "type": "Make-up and saree draping",
+            "what": "Make-up artist and saree draper",
+            "area": "Nashik (from her handle)",
+            "fit": 3,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/fashion/story/get-the-perfect-drape-for-your-big-day-with-these-10-talented-saree-drapers-995372-2024-05-03",
+            "note": ""
+          },
+          {
+            "name": "The Wedding Design Company",
+            "type": "Wedding planner",
+            "what": "Luxury planner (Vandana Mohan); planned the Ranveer Singh and Deepika Padukone wedding",
+            "area": "Delhi",
+            "fit": 2,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/weddings-and-planning/story/10-best-wedding-planners-to-book-for-your-wedding-984379-2024-04-23",
+            "note": ""
+          },
+          {
+            "name": "Shaadi Squad",
+            "type": "Wedding planner",
+            "what": "Destination and local weddings; planned the Anushka Sharma and Virat Kohli wedding",
+            "area": "Mumbai",
+            "fit": 2,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/weddings-and-planning/story/10-best-wedding-planners-to-book-for-your-wedding-984379-2024-04-23",
+            "note": ""
+          },
+          {
+            "name": "Motwane Entertainment & Weddings",
+            "type": "Wedding planner",
+            "what": "Full-service luxury weddings, founded by Aditya Motwane",
+            "area": "Mumbai",
+            "fit": 2,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/weddings-and-planning/story/10-best-wedding-planners-to-book-for-your-wedding-984379-2024-04-23",
+            "note": ""
+          },
+          {
+            "name": "Devika Narain & Company",
+            "type": "Wedding planner",
+            "what": "Wedding design studio behind Ambani pre-wedding events",
+            "area": "City not given",
+            "fit": 2,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/weddings-and-planning/story/10-best-wedding-planners-to-book-for-your-wedding-984379-2024-04-23",
+            "note": ""
+          },
+          {
+            "name": "Seven Steps",
+            "type": "Wedding planner",
+            "what": "Personalised wedding planning",
+            "area": "City not given",
+            "fit": 2,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/weddings-and-planning/story/10-best-wedding-planners-to-book-for-your-wedding-984379-2024-04-23",
+            "note": ""
+          },
+          {
+            "name": "Bling Mushrooms",
+            "type": "Wedding planner",
+            "what": "Wedding entertainment, custom decor and cultural elements",
+            "area": "Bengaluru",
+            "fit": 2,
+            "source": "Brides Today",
+            "url": "https://www.bridestoday.in/weddings-and-planning/story/10-best-wedding-planners-to-book-for-your-wedding-984379-2024-04-23",
+            "note": ""
+          },
+          {
+            "name": "Nalli",
+            "type": "Saree shop",
+            "what": "Silk house since 1928, known for bridal Kanjeevaram and Banarasi sarees",
+            "area": "Chennai, with showrooms India-wide",
+            "fit": 3,
+            "source": "Nalli wedding sarees",
+            "url": "https://www.nalli.com/collections/wedding-sarees",
+            "note": "Details from search listings"
+          },
+          {
+            "name": "Pothys",
+            "type": "Saree shop",
+            "what": "Large stores and a wide range of wedding silks",
+            "area": "Chennai and Tamil Nadu",
+            "fit": 3,
+            "source": "TripXL Chennai guide",
+            "url": "https://tripxl.com/blog/saree-shopping-in-chennai/",
+            "note": "Details from search listings"
+          },
+          {
+            "name": "RmKV Silks",
+            "type": "Saree shop",
+            "what": "Bridal silk sarees, including colour-changing designs",
+            "area": "Chennai",
+            "fit": 3,
+            "source": "TripXL Chennai guide",
+            "url": "https://tripxl.com/blog/saree-shopping-in-chennai/",
+            "note": "Details from search listings"
+          },
+          {
+            "name": "Kankatala",
+            "type": "Saree shop",
+            "what": "Saree showroom known for wedding sarees and a bridal edition",
+            "area": "Hyderabad, with a Delhi outlet",
+            "fit": 3,
+            "source": "LBB Hyderabad",
+            "url": "https://lbb.in/hyderabad/best-saree-stores-hyderabad/",
+            "note": "Details from search listings"
+          },
+          {
+            "name": "Taneira",
+            "type": "Saree label and boutique",
+            "what": "Titan's handloom saree brand: Kanjeevaram, Chanderi, Maheshwari and more",
+            "area": "Stores India-wide",
+            "fit": 3,
+            "source": "WeddingWire India",
+            "url": "https://www.weddingwire.in/wedding-tips/south-indian-saree-brands--c10467",
+            "note": "Details from search listings"
+          }
+        ]
+      },
       {
         "iso3": "SGP",
         "note": "Check each one is still trading before contacting it, and contact businesses one at a time through their own published channels. The make-up artists come from one curated list, not independent reviews.",
@@ -1335,6 +1541,122 @@
             "source": "Raunak Boutique",
             "url": "https://raunakboutique.com.au/womens-indian-clothing-stores-in-dandenong",
             "note": "Self-described"
+          }
+        ]
+      },
+      {
+        "iso3": "NZL",
+        "note": "Check each one is still trading before contacting it. Almost everything found is in Auckland, mainly Papatoetoe and Mt Roskill, and nothing turned up for Wellington. No make-up artist or saree draper had a source that could be checked. Markovina's wedding expo on 17 January 2027 is a chance to meet local Indian wedding suppliers.",
+        "list": [
+          {
+            "name": "Milan Events (Sunita Narula)",
+            "type": "Wedding planner",
+            "what": "Indian wedding planning and event coordination",
+            "area": "Auckland",
+            "fit": 3,
+            "source": "Indian Weekender",
+            "url": "https://www.indianweekender.co.nz/pages/articledetails/7/6412/new-zealand/celebrating-in-style",
+            "note": "Source is from 2016"
+          },
+          {
+            "name": "Wedding She Wrote",
+            "type": "Wedding planner",
+            "what": "Bespoke planning that celebrates couples' cultures, for NZ and Pacific destination weddings",
+            "area": "Parnell, Auckland",
+            "fit": 2,
+            "source": "NewZealand.com",
+            "url": "https://www.newzealand.com/nz/plan/business/wedding-she-wrote-ltd/",
+            "note": ""
+          },
+          {
+            "name": "Soni Mudaliar",
+            "type": "Wedding planner",
+            "what": "Experienced Indian wedding organiser",
+            "area": "Auckland",
+            "fit": 2,
+            "source": "Indian News Link",
+            "url": "https://indiannewslink.co.nz/?p=6721",
+            "note": "Details from a search listing"
+          },
+          {
+            "name": "Markovina Vineyard Estate",
+            "type": "Wedding venue",
+            "what": "Indian weddings for up to about 300 guests, working with local Indian wedding suppliers",
+            "area": "Kumeū, Auckland",
+            "fit": 2,
+            "source": "Markovina",
+            "url": "https://www.markovina.co.nz/indian-weddings/",
+            "note": "Holds a wedding expo on 17 January 2027"
+          },
+          {
+            "name": "Roop Darshan",
+            "type": "Saree shop",
+            "what": "Sarees, salwar kameez and bridal wear; sarees are its best sellers",
+            "area": "Papatoetoe and Mt Roskill, Auckland (4 stores)",
+            "fit": 3,
+            "source": "RNZ",
+            "url": "https://www.rnz.co.nz/news/indonz/578850/what-s-fuelling-the-growing-demand-for-indian-ethnic-wear",
+            "note": "Opened in Melbourne too"
+          },
+          {
+            "name": "Sona Sansar",
+            "type": "Saree shop",
+            "what": "Designer silk sarees and festive wear",
+            "area": "Papatoetoe, Auckland",
+            "fit": 3,
+            "source": "RNZ",
+            "url": "https://www.rnz.co.nz/news/indonz/578850/what-s-fuelling-the-growing-demand-for-indian-ethnic-wear",
+            "note": ""
+          },
+          {
+            "name": "Akarshan",
+            "type": "Saree shop",
+            "what": "Silk and Kanjivaram sarees, suits and lehengas",
+            "area": "South Auckland",
+            "fit": 3,
+            "source": "RNZ",
+            "url": "https://www.rnz.co.nz/news/indonz/578850/what-s-fuelling-the-growing-demand-for-indian-ethnic-wear",
+            "note": ""
+          },
+          {
+            "name": "Batra's Fashion Villa",
+            "type": "Bridal boutique",
+            "what": "Several outlets with a bridal studio",
+            "area": "Papatoetoe, Auckland",
+            "fit": 2,
+            "source": "RNZ",
+            "url": "https://www.rnz.co.nz/news/indonz/578850/what-s-fuelling-the-growing-demand-for-indian-ethnic-wear",
+            "note": ""
+          },
+          {
+            "name": "Ambaram & Sons",
+            "type": "Bridal boutique",
+            "what": "Indian clothing with a bridal collection",
+            "area": "Papatoetoe, Auckland",
+            "fit": 2,
+            "source": "Yellow NZ",
+            "url": "https://yellow.co.nz/auckland/bpp/ambaram-sons-579423339",
+            "note": "Directory listing only"
+          },
+          {
+            "name": "Kaysons",
+            "type": "Saree and textile shop",
+            "what": "Bridal lehengas and sarees",
+            "area": "New Lynn, Auckland",
+            "fit": 2,
+            "source": "Yellow NZ",
+            "url": "https://yellow.co.nz/y/kaysons-new-lynn-2",
+            "note": "Directory listing only"
+          },
+          {
+            "name": "Desi Pal",
+            "type": "Bridal boutique",
+            "what": "Hires Indian outfits for weddings and events",
+            "area": "Mt Roskill, Auckland",
+            "fit": 1,
+            "source": "1News",
+            "url": "https://www.1news.co.nz/2023/11/03/boutique-clothing-store-a-real-labour-of-love/",
+            "note": "Mostly lehengas and dresses"
           }
         ]
       }
