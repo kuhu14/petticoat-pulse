@@ -118,7 +118,8 @@ export function buildDataText(M, fetched, product, outreach) {
   L.push("");
   if (product && typeof product.name === "string" && product.name.trim()) {
     const desc = typeof product.description === "string" && product.description.trim() ? ` (${product.description.trim()})` : "";
-    L.push(`PRODUCT: ${(product.plural || product.name).trim()}${desc}`);
+    const one = product.name.trim(), many = typeof product.plural === "string" && product.plural.trim() ? product.plural.trim() : one;
+    L.push(`PRODUCT: ${one} (plural ${many})${desc}. Use the singular before a noun: "likely online ${one} buyers", not "${many} buyers".`);
     L.push("");
   }
   const hasF = !!M.filters;
@@ -234,7 +235,7 @@ How the estimate works:
 - Other countries: estimated women of Indian origin in each age group x the likelihood x the country's uptake factor. The diaspora is spread across age groups in the same proportions as the whole country, which is a simplification.
 - Buyers: likely wearers are narrowed to those who can afford it (household with middle income or more; India from the PRICE ICE 360 income survey, the US and UK from official poverty and low-income figures, other countries estimated) and then to those who shop online (World Bank Global Findex, adjusted for age and income). The dashboard shows likely online buyers by default; visitors can switch either filter off.
 - Population counts are real World Bank figures. Diaspora sizes and shares of women come from official counts where listed (see the source column). Likelihood by age is built from real marriage data (NFHS-5) times an estimated wear rate for married women. Uptake factors combine measured community and birthplace shares with three estimated settings. Wedding scores are estimates shown for context only.
-- If the data has the three steps, a question about customers, buyers or the market means likely online buyers unless the visitor asks about wearers or affordability; mention the likely wearers figure when it helps. If the data has only one step, call the people counted "likely customers". If the data below has a PRODUCT line, you may name that product (for example "likely online <product> buyers"). If there is no PRODUCT line, call it "the product" and do not guess what it is.
+- If the data has the three steps, a question about customers, buyers or the market means likely online buyers unless the visitor asks about wearers or affordability; mention the likely wearers figure when it helps. If the data has only one step, call the people counted "likely customers". If the data below has a PRODUCT line, you may name that product, in the singular before a noun (for example "likely online <product> buyers"). If there is no PRODUCT line, call it "the product" and do not guess what it is.
 
 How to answer:
 - Use only the data below. Work out sums, shares and changes from it when asked. If the data cannot answer the question, say so plainly and say what it can answer.

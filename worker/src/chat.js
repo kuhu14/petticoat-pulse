@@ -40,11 +40,22 @@ export function roundNumbers(text) {
   });
 }
 
-let dataCache = null; // { base, text, loadedAt }
+// The product's plural before buyers, wearers or customers reads wrongly ("petticoats
+// buyers"): use the singular, as the dashboard does ("petticoat buyers").
+export function fixProductWording(text, product) {
+  const one = product && typeof product.name === "string" ? product.name.trim() : "";
+  const many = product && typeof product.plural === "string" ? product.plural.trim() : "";
+  if (!one || !many || one.toLowerCase() === many.toLowerCase()) return text;
+  const esc = many.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replace(new RegExp(`\\b${esc}(?=\\s+(?:buyers?|wearers?|customers?|market)\\b)`, "gi"),
+    (m) => (m[0] === m[0].toUpperCase() ? one.charAt(0).toUpperCase() + one.slice(1) : one));
+}
+
+let dataCache = null; // { base, text, product, loadedAt }
 
 async function loadData(base) {
   base = base.replace(/\/$/, "");
-  if (dataCache && dataCache.base === base && Date.now() - dataCache.loadedAt < DATA_TTL_MS) return dataCache.text;
+  if (dataCache && dataCache.base === base && Date.now() - dataCache.loadedAt < DATA_TTL_MS) return dataCache;
   const get = async (p) => {
     const r = await fetch(`${base}/${p}`);
     if (!r.ok) throw new Error(`Could not load ${p}: HTTP ${r.status}`);
@@ -58,8 +69,8 @@ async function loadData(base) {
     get("data/outreach.json").catch(() => null), // optional: no file means no wedding partners
   ]);
   const text = buildDataText(computeModel(w.rows, l, f, filters, states), w.fetched, product, outreach);
-  dataCache = { base, text, loadedAt: Date.now() };
-  return text;
+  dataCache = { base, text, product, loadedAt: Date.now() };
+  return dataCache;
 }
 
 // The visitor's IP is hashed with the day, so raw addresses are never stored.
@@ -78,8 +89,8 @@ export async function handleChat({ body, ip, ask, dataBaseUrl, budgetUsd, perVis
   const refused = await store.reserve(day, await visitorId(ip, day), { budgetUsd, perVisitor });
   if (refused) return reply(429, refused);
 
-  let dataText;
-  try { dataText = await loadData(dataBaseUrl); } catch {
+  let dataText, product;
+  try { ({ text: dataText, product } = await loadData(dataBaseUrl)); } catch {
     return reply(503, { error: "The dashboard data could not be loaded right now." });
   }
 
@@ -96,7 +107,7 @@ export async function handleChat({ body, ip, ask, dataBaseUrl, budgetUsd, perVis
   if (result.refused) {
     return reply(200, { answer: "I can't help with that one. Ask me about the dashboard's countries, age groups or trends." });
   }
-  const answer = roundNumbers((result.text || "").trim());
+  const answer = fixProductWording(roundNumbers((result.text || "").trim()), product);
   if (!answer) return reply(502, { error: "The AI gave an empty answer. Please try rephrasing." });
   return reply(200, { answer: result.truncated ? `${answer}…` : answer });
 }

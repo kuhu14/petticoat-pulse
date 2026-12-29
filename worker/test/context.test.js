@@ -24,7 +24,7 @@ assert.equal(text, buildDataText(computeModel(w.rows, l, f), w.fetched), "data b
 assert.ok(!text.includes("PRODUCT:"), "no product line without a product file");
 const prod = read("product.json");
 const withProduct = buildDataText(M, w.fetched, prod);
-assert.ok(withProduct.includes(`PRODUCT: ${prod.plural || prod.name}`), "product line when the file names one");
+assert.ok(withProduct.includes(`PRODUCT: ${prod.name}`), "product line when the file names one");
 assert.equal(buildDataText(M, w.fetched, { name: "" }), text, "empty name stays neutral");
 console.log(`data block: ${withProduct.length} chars, ~${Math.round(withProduct.length / 3.5)} tokens`);
 
@@ -112,3 +112,13 @@ assert.equal(buildPartnersText({ partners: { countries: [{ iso3: "SGP", list: []
 assert.equal(buildDataText(MS, w.fetched, prod, null), textS, "no outreach file, no partners block");
 console.log(`data block with partners: ~${Math.round(textP.length / 3.5)} tokens`);
 console.log("partner checks passed");
+
+// Product wording: the singular goes before buyers ("petticoat buyers", not "petticoats buyers").
+import { fixProductWording } from "../src/chat.js";
+assert.match(withProduct, new RegExp(`PRODUCT: ${prod.name} \\(plural ${prod.plural}\\)`));
+const P = { name: "petticoat", plural: "petticoats" };
+assert.equal(fixProductWording("There are 73K likely online petticoats buyers in the UK.", P), "There are 73K likely online petticoat buyers in the UK.");
+assert.equal(fixProductWording("Petticoats buyers and petticoats wearers; the petticoats market.", P), "Petticoat buyers and petticoat wearers; the petticoat market.");
+assert.equal(fixProductWording("Women buy petticoats online. Drapers sell petticoats.", P), "Women buy petticoats online. Drapers sell petticoats.", "other plurals unchanged");
+assert.equal(fixProductWording("petticoats buyers", null), "petticoats buyers");
+console.log("product wording checks passed");
