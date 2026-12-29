@@ -152,7 +152,7 @@
     {
       "iso3": "USA",
       "connectors": [
-        0,
+        17,
         0,
         0,
         0,
@@ -176,7 +176,7 @@
     {
       "iso3": "AUS",
       "connectors": [
-        0,
+        13,
         0,
         0,
         0,
@@ -1023,6 +1023,318 @@
             "source": "Manyavar store page",
             "url": "https://www.manyavar.com/en-au/store-canada/vancouver/manyavar-and-mohey-surrey-VFPLBCVS",
             "note": ""
+          }
+        ]
+      },
+      {
+        "iso3": "USA",
+        "note": "Check each one is still trading before contacting it. Most details come from directory profiles and search listings, as many pages couldn't be read directly. The US has dedicated saree drapers, the closest fit for petticoats. The main saree streets are Oak Tree Road in Edison and Iselin, 74th Street in Jackson Heights and Devon Avenue in Chicago.",
+        "list": [
+          {
+            "name": "Marigold Wedding Planners",
+            "type": "Wedding planner",
+            "what": "Full-service planning and production of South Asian weddings",
+            "area": "Hillsborough, New Jersey",
+            "fit": 3,
+            "source": "The Knot",
+            "url": "https://www.theknot.com/marketplace/marigold-wedding-planners-hillsborough-nj-2045102",
+            "note": ""
+          },
+          {
+            "name": "Diwan by Design",
+            "type": "Wedding planner",
+            "what": "Boutique planner for New Jersey, New York, Pennsylvania and Miami",
+            "area": "Jersey City, New Jersey",
+            "fit": 2,
+            "source": "WeddingWire",
+            "url": "https://www.weddingwire.com/biz/diwan-by-design-jersey-city/00c07883be5a0751.html",
+            "note": ""
+          },
+          {
+            "name": "Xquisit Events",
+            "type": "Wedding planner",
+            "what": "Planner for New Jersey, New York, Pennsylvania, Maryland and destination weddings",
+            "area": "East Brunswick, New Jersey",
+            "fit": 2,
+            "source": "The Knot",
+            "url": "https://www.theknot.com/marketplace/xquisit-events-east-brunswick-nj-1051204",
+            "note": "Listings differ on its town"
+          },
+          {
+            "name": "Radz Events (Urvashi Mishra)",
+            "type": "Wedding planner",
+            "what": "Focuses on South Asian and Indian weddings in northern New Jersey",
+            "area": "Upper Saddle River, New Jersey",
+            "fit": 3,
+            "source": "The Knot",
+            "url": "https://www.theknot.com/marketplace/urvashi-mishra-upper-saddle-river-nj-956753",
+            "note": ""
+          },
+          {
+            "name": "Pearls Event & Co.",
+            "type": "Wedding planner",
+            "what": "Specialises in large South Asian weddings",
+            "area": "New York City",
+            "fit": 3,
+            "source": "The Knot",
+            "url": "https://www.theknot.com/content/indian-wedding-planners-nyc",
+            "note": ""
+          },
+          {
+            "name": "Chandai Events",
+            "type": "Wedding planner",
+            "what": "Designs and plans Indian weddings in New York and worldwide",
+            "area": "New York City",
+            "fit": 3,
+            "source": "The Knot",
+            "url": "https://www.theknot.com/content/indian-wedding-planners-nyc",
+            "note": ""
+          },
+          {
+            "name": "Super Saree Draping by Vijaya",
+            "type": "Saree draping",
+            "what": "Drapes sarees for the bride and wedding party at the venue, and teaches saree styling classes",
+            "area": "Livermore and the Bay Area, California",
+            "fit": 3,
+            "source": "WeddingWire",
+            "url": "https://www.weddingwire.com/biz/super-saree-draping-by-vijaya/154bf04a5ade2cc9.html",
+            "note": "Its classes could feature petticoat fit"
+          },
+          {
+            "name": "Perfect Saree Draping By Chhavi",
+            "type": "Saree draping",
+            "what": "Saree draping for weddings and other events",
+            "area": "Dublin, California",
+            "fit": 3,
+            "source": "WeddingWire",
+            "url": "https://weddingwire.com/biz/perfect-saree-draping-by-chhavi/fac38a49786867e5.html",
+            "note": ""
+          },
+          {
+            "name": "Pattupleats (Akila)",
+            "type": "Saree draping",
+            "what": "Bridal wardrobe stylist offering trial saree and lehenga drapes",
+            "area": "Dallas, Texas",
+            "fit": 3,
+            "source": "Carats & Cake",
+            "url": "https://caratsandcake.com/vendor/pattupleats",
+            "note": ""
+          },
+          {
+            "name": "Elegant Saree Draping",
+            "type": "Saree draping",
+            "what": "Saree draping vendor that travels",
+            "area": "Dallas, Texas",
+            "fit": 3,
+            "source": "Carats & Cake",
+            "url": "https://caratsandcake.com/vendor/elegant-saree-draping",
+            "note": ""
+          },
+          {
+            "name": "Saree Draping By Vidhya",
+            "type": "Saree draping",
+            "what": "On-site draping and bridal dressing help for weddings",
+            "area": "Frisco, Texas",
+            "fit": 3,
+            "source": "Sulekha",
+            "url": "https://us.sulekha.com/wedding-services/saree-draping-by-vidhya_frisco-tx_1718998",
+            "note": ""
+          },
+          {
+            "name": "Sunita Saree Draping Services",
+            "type": "Saree draping",
+            "what": "Saree draping for brides, bridal parties and family functions",
+            "area": "Milltown, New Jersey",
+            "fit": 3,
+            "source": "Sulekha",
+            "url": "https://us.sulekha.com/milltown-nj/beautician/sunita-saree-draping-services-1882022",
+            "note": ""
+          },
+          {
+            "name": "India Sari Palace",
+            "type": "Saree shop and tailor",
+            "what": "Saris, ready-made saris and tops, and custom tailoring",
+            "area": "Jackson Heights, New York",
+            "fit": 3,
+            "source": "NYC Tourism",
+            "url": "https://www.nyctourism.com/places/india-sari-palace-jackson-heights",
+            "note": ""
+          },
+          {
+            "name": "Bombay Bridal Boutique",
+            "type": "Bridal boutique",
+            "what": "Over 40 years in South Asian wedding wear, sarees included",
+            "area": "Jackson Heights, New York",
+            "fit": 2,
+            "source": "WeddingWire",
+            "url": "https://www.weddingwire.com/biz/bombay-bridal-jackson-heights/1aeefc52b9c7e760.html",
+            "note": ""
+          },
+          {
+            "name": "Nazranaa",
+            "type": "Bridal boutique",
+            "what": "Bridal lehengas, sarees and suits",
+            "area": "Iselin (Oak Tree Road), New Jersey",
+            "fit": 2,
+            "source": "Aza Fashions blog",
+            "url": "https://www.azafashions.com/blog/indian-wedding-outfits-new-jersey-nyc/",
+            "note": "Source is a retailer's blog"
+          },
+          {
+            "name": "Pure Elegance",
+            "type": "Bridal boutique",
+            "what": "Sarees, anarkalis and bridal lehengas",
+            "area": "Edison (Oak Tree Road), New Jersey",
+            "fit": 2,
+            "source": "Aza Fashions blog",
+            "url": "https://www.azafashions.com/blog/indian-wedding-outfits-new-jersey-nyc/",
+            "note": "Source is a retailer's blog"
+          },
+          {
+            "name": "Manyavar & Mohey",
+            "type": "Ethnic wear chain",
+            "what": "Indian wedding wear chain with bridal sarees and lehengas",
+            "area": "Devon Avenue, Chicago",
+            "fit": 2,
+            "source": "Manyavar store page",
+            "url": "https://www.manyavar.com/en-ae/store-united-states/chicago/manyavar-and-mohey-chicago-VFPLJJIC",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "iso3": "AUS",
+        "note": "Check each one is still trading before contacting it. Most details come from directory profiles and search listings. Melbourne's South Asian Wedding Showcase gathers local vendors in one place. The main saree areas are Harris Park in Sydney and Foster Street in Dandenong, Melbourne.",
+        "list": [
+          {
+            "name": "The Maharani Diaries (Poonam)",
+            "type": "Wedding planner",
+            "what": "Over 10 years planning South Asian weddings across Australia",
+            "area": "Sydney",
+            "fit": 3,
+            "source": "Easy Weddings",
+            "url": "https://www.easyweddings.com.au/WeddingPlanner/Sydney/TheMaharaniDiaries/",
+            "note": "A reviewer praises her vendor network"
+          },
+          {
+            "name": "Bollywood Mantra4u",
+            "type": "Wedding planner",
+            "what": "Indian wedding planning and styling since 2014, plus Bollywood events",
+            "area": "Sydney",
+            "fit": 2,
+            "source": "Easy Weddings",
+            "url": "https://www.easyweddings.com.au/WeddingStylists/Sydney/BollywoodMantra4u",
+            "note": ""
+          },
+          {
+            "name": "Aurum Celebrations",
+            "type": "Wedding planner",
+            "what": "Indian and destination wedding planner founded in 2025",
+            "area": "Melbourne, Gold Coast and Brisbane",
+            "fit": 2,
+            "source": "WedMeGood",
+            "url": "https://www.wedmegood.com/profile/Aurum-Celebrations-Indian-and-Destination-Wedding-Planner-Australia-25906279",
+            "note": "New, no reviews yet"
+          },
+          {
+            "name": "G Luxe Events (Guneet)",
+            "type": "Wedding planner",
+            "what": "Wedding planner and decorator featured on Indian weddings in Australia",
+            "area": "Melbourne",
+            "fit": 2,
+            "source": "SBS Hindi",
+            "url": "https://www.sbs.com.au/language/hindi/en/podcast-episode/how-south-asian-weddings-in-australia-are-getting-bigger-and-more-personalised-than-ever/yj2petwsy",
+            "note": "Business name taken from a photo credit: confirm it"
+          },
+          {
+            "name": "Marigold Celebrations (Preeti Sharma)",
+            "type": "Marriage celebrant",
+            "what": "Celebrant for blended Hindu-Western and multicultural ceremonies",
+            "area": "Melbourne, Sydney and Canberra",
+            "fit": 2,
+            "source": "Easy Weddings",
+            "url": "https://www.easyweddings.com.au/MarriageCelebrant/SouthMelbourne/MarigoldCelebrations/",
+            "note": ""
+          },
+          {
+            "name": "Bridal hair and make-up by Rashi",
+            "type": "Make-up and saree draping",
+            "what": "Mobile bridal hair, make-up and saree draping",
+            "area": "Sydney",
+            "fit": 3,
+            "source": "Airbnb services",
+            "url": "https://www.airbnb.com/services/6824056",
+            "note": ""
+          },
+          {
+            "name": "Tanya Artistry",
+            "type": "Make-up artist",
+            "what": "Bridal make-up for Western and Indian weddings",
+            "area": "Sydney",
+            "fit": 2,
+            "source": "Easy Weddings",
+            "url": "https://www.easyweddings.com.au/WeddingHair/CroydonNSW/TanyaArtistry/",
+            "note": "Saree draping not confirmed"
+          },
+          {
+            "name": "The Saree Shop",
+            "type": "Saree shop",
+            "what": "Saree shop for over 30 years, from everyday to bridal silk",
+            "area": "Harris Park, Sydney",
+            "fit": 3,
+            "source": "At Parramatta",
+            "url": "https://atparramatta.com/harrispark/a-look-inside-harris-parks-beautiful-saree-shop",
+            "note": ""
+          },
+          {
+            "name": "Saree Sansaar",
+            "type": "Saree shop",
+            "what": "Saree shop in Little India",
+            "area": "Foster Street, Dandenong, Melbourne",
+            "fit": 3,
+            "source": "Greater Dandenong Council",
+            "url": "https://greaterdandenong.vic.gov.au/contact-us/news-and-media/little-india-stories-singhs-big-bazaar-and-saree-sansaar",
+            "note": ""
+          },
+          {
+            "name": "Singhs Big Bazaar",
+            "type": "Saree and textile shop",
+            "what": "Sarees, salwar kameez, shoes, jewellery and bags",
+            "area": "Foster Street, Dandenong, Melbourne",
+            "fit": 2,
+            "source": "Greater Dandenong Council",
+            "url": "https://greaterdandenong.vic.gov.au/contact-us/news-and-media/little-india-stories-singhs-big-bazaar-and-saree-sansaar",
+            "note": ""
+          },
+          {
+            "name": "Desi Style by Essence of India",
+            "type": "Ethnic wear shop",
+            "what": "Indian fashion, jewellery and gifts, with sister store Andaaz Collections",
+            "area": "Foster Street, Dandenong, Melbourne",
+            "fit": 2,
+            "source": "WeekendNotes",
+            "url": "https://www.weekendnotes.com/desi-style-by-essence-of-india-fashion-costume-jewellery-gift-store/",
+            "note": ""
+          },
+          {
+            "name": "Roshan's Fashions",
+            "type": "Saree and textile shop",
+            "what": "Indian clothing shop since 1995",
+            "area": "Foster Street, Dandenong, Melbourne",
+            "fit": 2,
+            "source": "Tales of Brick and Mortar",
+            "url": "https://talesofbrickandmortar.com/2017/12/11/roshans-fashions-est-1995/",
+            "note": "Source is from 2017"
+          },
+          {
+            "name": "Raunak Boutique",
+            "type": "Ethnic wear shop",
+            "what": "Women's Indian clothing store",
+            "area": "Dandenong, Melbourne",
+            "fit": 2,
+            "source": "Raunak Boutique",
+            "url": "https://raunakboutique.com.au/womens-indian-clothing-stores-in-dandenong",
+            "note": "Self-described"
           }
         ]
       }
