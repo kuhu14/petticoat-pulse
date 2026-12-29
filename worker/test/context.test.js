@@ -93,3 +93,22 @@ assert.match(textS, /Rs 1500 = 9%/);
 assert.match(textS, /buyers in India at each price.*Rs 1500 = 4[12]\d{5}\b/); // ~4.2M, matches the page
 console.log(`data block with states: ~${Math.round(textS.length / 3.5)} tokens`);
 console.log("state checks passed");
+
+// Wedding partners: the AI gets the Weddings page's list, with no contact details.
+import { buildPartnersText } from "../src/context.js";
+const out = read("outreach.json");
+const textP = buildDataText(MS, w.fetched, prod, out);
+assert.ok(textP.startsWith(textS), "partners are added after the figures");
+const pt = buildPartnersText(out);
+const nPartners = out.partners.countries.reduce((a, c) => a + c.list.length, 0);
+assert.match(pt, new RegExp(`WEDDING PARTNERS \\(the Weddings page\\): ${nPartners} businesses`));
+assert.match(pt, /Counts by country: India 20, Singapore 20,/);
+assert.match(pt, /\nUnited States \(17\)\. Caveats: /);
+assert.match(pt, /\nSuper Saree Draping by Vijaya \| Saree draping \| [^\n]* \| 3 \| WeddingWire \|/);
+assert.ok(!/https?:\/\//.test(pt), "no links in the partners block");
+assert.equal(pt.split("\n").filter((x) => / \| [123] \| /.test(x)).length, nPartners, "one line per business");
+assert.equal(buildPartnersText(null), "");
+assert.equal(buildPartnersText({ partners: { countries: [{ iso3: "SGP", list: [] }] } }), "");
+assert.equal(buildDataText(MS, w.fetched, prod, null), textS, "no outreach file, no partners block");
+console.log(`data block with partners: ~${Math.round(textP.length / 3.5)} tokens`);
+console.log("partner checks passed");

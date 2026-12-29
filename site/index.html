@@ -214,11 +214,11 @@ footer{font-size:12px;color:var(--muted)}
 
 <section class="card" id="ask" data-page="ask">
 <h2>Ask the data</h2>
-<p class="muted" id="chat-about">Ask about a country, an age group, a comparison or a trend. Answers are worked out in your browser from the figures on this page, by matching words in your question. No AI model is involved and nothing you type leaves this page.</p>
+<p class="muted" id="chat-about">Ask about a country, an age group, a comparison, a trend or the wedding partners to approach. Answers are worked out in your browser from the figures on this page, by matching words in your question. No AI model is involved and nothing you type leaves this page.</p>
 <div class="chat-log" id="chat-log" aria-live="polite"></div>
 <div class="chips" id="chat-chips"></div>
 <form class="chat-form" id="chat-form">
-<input type="text" id="chat-input" placeholder="Ask about a country, age group or trend…" aria-label="Your question" autocomplete="off" disabled>
+<input type="text" id="chat-input" placeholder="Ask about a country, age group, trend or wedding partners…" aria-label="Your question" autocomplete="off" disabled>
 <button type="submit" id="chat-send" disabled>Ask</button>
 </form>
 </section>
@@ -621,6 +621,22 @@ function overview(){
   const h=M.head;
   return `About ${fmt(h.total)} likely ${cust()} across the nine countries (${h.year}): ${fmt(h.india)} in India and ${fmt(h.abroad)} in the other eight. The biggest market outside India is ${the(h.top.iso3)}, and the largest age group is ${h.peak}.`;
 }
+function partnersAnswer(isos,q){
+  const PC=((DATA.o&&DATA.o.partners&&DATA.o.partners.countries)||[]).filter(c=>(c.list||[]).length);
+  if(!PC.length)return 'The wedding partners list could not be loaded.';
+  const kinds=[[/drap/,/drap/i,'saree drapers'],[/planner|organis|organiz|coordinat/,/planner/i,'wedding planners'],[/make-?up|\bmua\b|beauty/,/make-up/i,'make-up artists'],[/venue|hotel/,/venue/i,'venues'],[/designer|label/,/designer|label/i,'designers and labels'],[/shop|store|boutique|retail|stock/,/shop|boutique|chain|wholesaler|label/i,'shops and boutiques'],[/celebrant/,/celebrant/i,'celebrants']];
+  const k=kinds.find(([re])=>re.test(q));
+  const pick=PC.filter(c=>!isos.length||isos.includes(c.iso3));
+  if(!pick.length)return `There are no wedding partners listed for ${isos.map(the).join(' or ')} yet. The list covers ${PC.map(c=>NAMES[c.iso3]).join(', ')}.`;
+  if(!isos.length&&!k)return `The Weddings page lists ${d3.sum(PC,c=>c.list.length)} businesses that serve Indian weddings, found in public listings:\n${PC.map(c=>`• ${NAMES[c.iso3]}: ${c.list.length}`).join('\n')}\nAsk about one country, for example "Which saree drapers are there in the US?"`;
+  const out=pick.map(c=>{
+    const rows=c.list.filter(e=>!k||k[1].test(e.type)).sort((a,b)=>b.fit-a.fit||a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
+    if(!rows.length)return `${NAMES[c.iso3]}: no ${k[2]} listed yet.`;
+    const top=rows.slice(0,isos.length?8:4);
+    return `${NAMES[c.iso3]}: ${rows.length} ${k?k[2]:'businesses'}${rows.length>top.length?`, best fit first (${top.length} shown)`:''}:\n${top.map(e=>`• ${e.name}: ${e.type.toLowerCase()}${e.area&&e.area!=='—'?', '+e.area:''} (fit ${e.fit})`).join('\n')}${isos.length?`\n${c.note}`:''}`;
+  });
+  return `${out.join('\n\n')}\nFit 3 means it serves saree-wearing brides most closely. See the Weddings page for details and sources, and contact each business through its own published channels.`;
+}
 function answer(raw){
   const q=raw.toLowerCase().replace(/[’']/g,"'");
   const isos=findCountries(raw),ages=findAges(q),ym=q.match(/\b(19\d\d|20\d\d)\b/),year=ym?+ym[1]:null;
@@ -629,6 +645,7 @@ function answer(raw){
     return `The dashboard has no forecasts. Its population figures run from 2000 to ${latest}, the latest year the World Bank reports. Ask how a country has changed since 2000 to see the trend so far.`;
   const STATE_NAMES=DATA.s?DATA.s.states.map(r=>r.state):[];
   const st=STATE_NAMES.filter(n=>new RegExp('\\b'+n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(q));
+  if(/\b(partners?|planners?|drap(e|er|ers|ing)|make-?up|mua|boutiques?|saree (shops?|stores?)|designers?|vendors?|venues?|celebrants?|suppliers?)\b|who (should|can|do) we (approach|contact|partner)|wedding (business|shop|store)/.test(q))return partnersAnswer(isos,q);
   if(st.length||/\bstates?\b|which (part|region)s? of india|region|cit(y|ies)/.test(q))return stateAnswer(st);
   if(/afford|income|rich|wealth|prosper|poor|online|e-?commerce|internet|funnel|wear(er|ers)? .*buy|buy.*wear/.test(q))return funnelAnswer(isos);
   if(/price|cost/.test(q)&&!/revenue|profit|margin/.test(q))
@@ -653,16 +670,16 @@ function answer(raw){
   if(/biggest|largest|top|rank|most|best market|which countr|where (should|to|are)|outside india|abroad|diaspora|overseas/.test(q)&&!isos.length)return ranking(false);
   if(isos.length===1)return countrySummary(isos[0]);
   if(/total|how many|overall|all (nine |9 )?countries|altogether|summary|summar|overview/.test(q))return overview();
-  return `I can answer questions about the nine countries on this dashboard (India, United States, United Kingdom, UAE, Canada, Singapore, Malaysia, Australia and New Zealand): likely customers, age groups, comparisons, changes since 2000 and how the estimate works.\n\n${overview()}\n\nTry "Which age group buys the most in Canada?" or "Compare the UK and Australia."`;
+  return `I can answer questions about the nine countries on this dashboard (India, United States, United Kingdom, UAE, Canada, Singapore, Malaysia, Australia and New Zealand): likely customers, age groups, comparisons, changes since 2000, how the estimate works and the wedding partners to approach.\n\n${overview()}\n\nTry "Which age group buys the most in Canada?" or "Compare the UK and Australia."`;
 }
 // Address of the AI chat proxy (worker/ in the repo). Leave empty to use only
 // the keyword answers above. The proxy holds the daily spend cap and any API key.
 const CHAT_API_URL='https://cmn2s1fr5i.execute-api.ap-south-1.amazonaws.com';
-const CHAT_PROMPTS=['How many can afford it and buy online in India?','Which Indian states have the most online buyers?','Which country outside India is the biggest market?','Which age group should we target in the UK?','Which countries have the most Indian weddings?','Where is the core age group growing fastest?','Compare the UK and Canada.','How many likely buyers are aged 40–49 in Malaysia?'];
+const CHAT_PROMPTS=['How many can afford it and buy online in India?','Which Indian states have the most online buyers?','Which country outside India is the biggest market?','Which age group should we target in the UK?','Which countries have the most Indian weddings?','Where is the core age group growing fastest?','Compare the UK and Canada.','How many likely buyers are aged 40–49 in Malaysia?','Which saree drapers could we approach in the US?'];
 function initChat(){
   const log=$('chat-log'),input=$('chat-input'),send=$('chat-send'),form=$('chat-form');
   const intro=document.createElement('p');intro.className='muted';intro.textContent='Try one of the questions below, or type your own.';log.append(intro);
-  if(CHAT_API_URL)$('chat-about').textContent='Ask about a country, an age group, a comparison or a trend. Answers come from an AI model, using only the figures on this page. Your question is sent to the AI service to be answered. AI answers can be wrong, so check important figures against the charts.';
+  if(CHAT_API_URL)$('chat-about').textContent='Ask about a country, an age group, a comparison, a trend or the wedding partners to approach. Answers come from an AI model, using only the figures on this page. Your question is sent to the AI service to be answered. AI answers can be wrong, so check important figures against the charts.';
   const history=[];let busy=false;
   const local=(t)=>{try{return answer(t);}catch(e){return 'Sorry, I could not work that out. Try asking about one country or age group.';}};
   function note(el,text){const n=document.createElement('div');n.className='muted';n.style.marginTop='6px';n.textContent=text;el.append(n);}

@@ -24,7 +24,7 @@ Population figures come from the World Bank and refresh automatically every mont
 - A breakdown by age group for the selected country, with likely buyers drawn against likely wearers (hover for each step)
 - How the number of women aged 30–64 has changed since 2000
 - The assumptions behind every estimate
-- **Ask the data:** a chat panel that answers questions such as "How many can afford it and buy online in India?", "Which age group buys the most in Canada?" or "Compare the UK and Australia." Once the AI chat proxy is set up (see [AI chat](#ai-chat)), an AI model answers from the dashboard's figures. Until then, or if the proxy is unreachable or has hit its daily limit, the page answers by matching words in the question against the same figures.
+- **Ask the data:** a chat panel that answers questions such as "How many can afford it and buy online in India?", "Which age group buys the most in Canada?", "Compare the UK and Australia." or "Which saree drapers could we approach in the US?" It knows the Weddings page's list of wedding partners (names, types, areas, fit and caveats, with no contact details). Once the AI chat proxy is set up (see [AI chat](#ai-chat)), an AI model answers from the dashboard's figures. Until then, or if the proxy is unreachable or has hit its daily limit, the page answers by matching words in the question against the same figures.
 
 ## How the estimate works
 
