@@ -2,7 +2,7 @@
 // Run: npm test   (reads the data files from ../site/data)
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { computeModel, buildDataText } from "../src/context.js";
+import { computeModel, buildDataText, countriesIn } from "../src/context.js";
 import { validateMessages, costUsd } from "../src/limits.js";
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../../site/data/${p}`, import.meta.url), "utf8"));
@@ -122,3 +122,38 @@ assert.equal(fixProductWording("Petticoats buyers and petticoats wearers; the pe
 assert.equal(fixProductWording("Women buy petticoats online. Drapers sell petticoats.", P), "Women buy petticoats online. Drapers sell petticoats.", "other plurals unchanged");
 assert.equal(fixProductWording("petticoats buyers", null), "petticoats buyers");
 console.log("product wording checks passed");
+
+// Only the countries a conversation names get the long tables.
+{
+  const u = (c) => ({ role: "user", content: c });
+  const fil = read("buyer_filters.json"), st = read("india_states.json"), out = read("outreach.json");
+  const names = st.states.map((s) => s.state);
+  const ask = (...qs) => countriesIn(qs.map(u), names);
+  assert.deepEqual(ask("How many likely online buyers are there in the UK?"), ["GBR"]);
+  assert.deepEqual(ask("Which saree drapers could we approach in the US?"), ["USA"]);
+  assert.deepEqual(ask("tell us about the market"), [], "'us' is not the US");
+  assert.deepEqual(ask("Compare Canada and Australia"), ["AUS", "CAN"]);
+  assert.deepEqual(ask("Planners in Dubai?"), ["ARE"]);
+  assert.deepEqual(ask("Which state has the most buyers?"), ["IND"]);
+  assert.deepEqual(ask("How big is Kerala?"), ["IND"]);
+  assert.deepEqual(ask("Which country has the most buyers?"), [], "no country named: everything");
+  assert.deepEqual(ask("Indian weddings abroad"), [], "'Indian' alone is not India");
+  assert.deepEqual(ask("And the United States?"), ["USA"], "'states' in United States is not India's states");
+  assert.deepEqual(ask("UK buyers?", "which age group is biggest there?"), ["GBR"], "earlier questions count");
+  assert.deepEqual(countriesIn([u("x"), { role: "assistant", content: "Singapore" }, u("y")]), [], "only the visitor's words count");
+
+  const M2 = computeModel(w.rows, l, f, fil, st);
+  const full = buildDataText(M2, w.fetched, prod, out);
+  const uk = buildDataText(M2, w.fetched, prod, out, ["GBR"]);
+  assert.equal(buildDataText(M2, w.fetched, prod, out, []), full, "empty focus is the full text");
+  assert.ok(uk.length < full.length / 3, `UK text much shorter: ${uk.length} vs ${full.length}`);
+  assert.ok(uk.includes("DETAIL BELOW COVERS ONLY: United Kingdom"));
+  for (const n of ["India |", "Canada |", "United Kingdom |"]) assert.ok(uk.includes(n), `country totals keep ${n}`);
+  assert.ok(uk.includes("United Kingdom | 40-44 |") && !uk.includes("Canada | 40-44 |"), "age table for the UK only");
+  assert.ok(!uk.includes("India by state") && !uk.includes("Price setting"), "no India detail for a UK question");
+  assert.ok(uk.includes("United Kingdom (16).") && !uk.includes("Singapore (20)."), "UK partners only");
+  assert.ok(uk.includes("Counts by country: India 20"), "partner counts for all countries");
+  const ind = buildDataText(M2, w.fetched, prod, out, ["IND"]);
+  assert.ok(ind.includes("India by state") && ind.includes("Price setting"), "India keeps states and price");
+  console.log(`focus checks passed (full ${full.length} chars, UK ${uk.length}, India ${ind.length})`);
+}

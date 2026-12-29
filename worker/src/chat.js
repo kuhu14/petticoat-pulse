@@ -17,7 +17,7 @@
 // Spend is counted from each reply's token usage at conservative prices, so the
 // real bill is at or below the cap.
 
-import { computeModel, buildDataText, SYSTEM_PROMPT } from "./context.js";
+import { computeModel, buildDataText, countriesIn, SYSTEM_PROMPT } from "./context.js";
 import { validateMessages } from "./limits.js";
 
 const DATA_TTL_MS = 6 * 3600 * 1000;
@@ -51,7 +51,7 @@ export function fixProductWording(text, product) {
     (m) => (m[0] === m[0].toUpperCase() ? one.charAt(0).toUpperCase() + one.slice(1) : one));
 }
 
-let dataCache = null; // { base, text, product, loadedAt }
+let dataCache = null; // { base, build, stateNames, product, loadedAt }
 
 async function loadData(base) {
   base = base.replace(/\/$/, "");
@@ -68,8 +68,17 @@ async function loadData(base) {
     get("data/india_states.json").catch(() => null), // optional: no file means no state split
     get("data/outreach.json").catch(() => null), // optional: no file means no wedding partners
   ]);
-  const text = buildDataText(computeModel(w.rows, l, f, filters, states), w.fetched, product, outreach);
-  dataCache = { base, text, product, loadedAt: Date.now() };
+  const M = computeModel(w.rows, l, f, filters, states);
+  // One data text per set of countries asked about (at most a few dozen in practice),
+  // each built once, so the same question sends the same bytes and caches well.
+  const texts = new Map();
+  const build = (focus) => {
+    const key = focus.join(",");
+    if (!texts.has(key)) texts.set(key, buildDataText(M, w.fetched, product, outreach, focus));
+    return texts.get(key);
+  };
+  const stateNames = (states && Array.isArray(states.states) ? states.states : []).map((s) => s.state).filter(Boolean);
+  dataCache = { base, build, stateNames, product, loadedAt: Date.now() };
   return dataCache;
 }
 
@@ -90,7 +99,12 @@ export async function handleChat({ body, ip, ask, dataBaseUrl, budgetUsd, perVis
   if (refused) return reply(429, refused);
 
   let dataText, product;
-  try { ({ text: dataText, product } = await loadData(dataBaseUrl)); } catch {
+  try {
+    const data = await loadData(dataBaseUrl);
+    // Only the countries the visitor names get the long tables: fewer tokens per question.
+    dataText = data.build(countriesIn(messages, data.stateNames));
+    product = data.product;
+  } catch {
     return reply(503, { error: "The dashboard data could not be loaded right now." });
   }
 

@@ -132,5 +132,12 @@ r = await handleChat({ body: { messages: [q("hi")] }, ip: "1", dataBaseUrl: base
   ask: async () => ({ text: " Yes. ", usd: 0.001 }) });
 assert.deepEqual(r, { status: 200, body: { answer: "Yes." } });
 assert.equal(okStore.spent, 0.001);
+const sentData = [];
+await handleChat({ body: { messages: [q("Buyers in the UK?")] }, ip: "1", dataBaseUrl: base, budgetUsd: 1, perVisitor: 5, store: okStore,
+  ask: async ({ data }) => { sentData.push(data); return { text: "ok", usd: 0 }; } });
+await handleChat({ body: { messages: [q("Which country is biggest?")] }, ip: "1", dataBaseUrl: base, budgetUsd: 1, perVisitor: 5, store: okStore,
+  ask: async ({ data }) => { sentData.push(data); return { text: "ok", usd: 0 }; } });
+assert.ok(sentData[0].includes("DETAIL BELOW COVERS ONLY: United Kingdom"), "a UK question gets UK detail only");
+assert.ok(!sentData[1].includes("DETAIL BELOW COVERS ONLY"), "no country named: everything");
 dataServer.close();
 console.log("chat checks passed");

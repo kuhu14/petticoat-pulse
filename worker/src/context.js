@@ -109,8 +109,42 @@ export function computeModel(women, likelihood, factors, filters, states) {
   return { bands, totals, trend, factors, likelihood, filters: filters || null, states: stateRows, indiaAfford };
 }
 
+// Which countries a conversation names, from the visitor's messages, so the chat can
+// send detail for those only. Indian state and city names count as India. "US" counts
+// only in capitals ("tell us" is not the US). Empty = none named: send everything.
+const COUNTRY_WORDS = {
+  IND: /\b(india|bharat|delhi|mumbai|bombay|bangalore|bengaluru|chennai|kolkata|hyderabad|pune|ahmedabad|jaipur|lucknow)\b/i,
+  USA: /\b(united states|usa|u\.s\.a?\.?|america|american|new york|new jersey|california|texas|chicago|houston)(?![a-z])/i,
+  GBR: /\b(united kingdom|uk|u\.k\.|britain|british|england|scotland|london|leicester|birmingham|manchester)\b/i,
+  ARE: /\b(united arab emirates|uae|u\.a\.e\.|emirates|emirati|dubai|abu dhabi|sharjah)\b/i,
+  CAN: /\b(canada|canadian|toronto|brampton|mississauga|vancouver|montreal|calgary)\b/i,
+  SGP: /\b(singapore|singaporean|little india)\b/i,
+  MYS: /\b(malaysia|malaysian|kuala lumpur|penang|klang|johor)\b/i,
+  AUS: /\b(australia|australian|aussie|sydney|melbourne|perth|brisbane|adelaide)\b/i,
+  NZL: /\b(new zealand|nz|kiwi|auckland|wellington|christchurch)\b/i,
+};
+const US_CAPS = /\bUS\b/; // capitals only
+
+export function countriesIn(messages, stateNames = []) {
+  const said = (messages || []).filter((m) => m && m.role === "user").map((m) => String(m.content || "")).join("\n");
+  const found = Object.keys(COUNTRY_WORDS).filter((iso) => COUNTRY_WORDS[iso].test(said) || (iso === "USA" && US_CAPS.test(said)));
+  if (!found.includes("IND")) {
+    const low = said.toLowerCase();
+    const namesState = stateNames.some((s) => s && new RegExp(`\\b${s.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(low));
+    // "which state..." with no country named is about India's states.
+    const saysState = !found.length && /\bstates?\b/.test(low.replace(/united states/g, ""));
+    if (namesState || saysState) found.push("IND");
+  }
+  return found.length === Object.keys(COUNTRY_WORDS).length ? [] : found.sort();
+}
+
 // A compact, stable text block (same input -> same bytes, so it caches well).
-export function buildDataText(M, fetched, product, outreach) {
+// focus: iso3 codes the conversation names. When given, the country totals, rankings
+// and growth stay for all nine countries, but the long tables (age groups, yearly
+// trend, assumptions, states, wedding partners) cover those countries only.
+export function buildDataText(M, fetched, product, outreach, focus) {
+  const only = focus && focus.length ? new Set(focus) : null;
+  const want = (iso) => !only || only.has(iso);
   const L = [];
   const year = Math.max(...M.totals.map((t) => t.year));
   const total = sum(M.totals, (t) => t.buyers);
@@ -142,10 +176,14 @@ export function buildDataText(M, fetched, product, outreach) {
     L.push(`${NAMES[t.iso3]}: ${top.map((b, i) => `${i + 1}. ${b.age_band} (${b[key]})`).join(", ")}`);
   }
   L.push("");
+  if (only) {
+    L.push(`DETAIL BELOW COVERS ONLY: ${[...only].map((i) => NAMES[i] || i).join(", ")} (the countries this conversation names). The figures above cover all nine countries. For age-group, yearly, assumption or wedding-partner detail on another country, ask the visitor to name that country in their question.`);
+    L.push("");
+  }
   L.push("By country and 5-year age group, latest year:");
   L.push(hasF ? "country | age group | all women in country | base women | likely wearers | can afford it | likely online buyers"
     : "country | age group | all women in country | base women | likely customers");
-  for (const t of M.totals) {
+  for (const t of M.totals.filter((x) => want(x.iso3))) {
     for (const b of M.bands.filter((x) => x.iso3 === t.iso3).sort((a, c) => a.band_start - c.band_start)) {
       L.push(hasF ? `${NAMES[b.iso3]} | ${b.age_band} | ${b.women} | ${b.base} | ${b.buyers} | ${b.affordable} | ${b.online}`
         : `${NAMES[b.iso3]} | ${b.age_band} | ${b.women} | ${b.base} | ${b.buyers}`);
@@ -166,7 +204,7 @@ export function buildDataText(M, fetched, product, outreach) {
     L.push("");
   }
   L.push("All women aged 30-64 in each country by year (whole population, not only Indian origin):");
-  for (const t of M.totals) {
+  for (const t of M.totals.filter((x) => want(x.iso3))) {
     const m = M.trend.get(t.iso3);
     if (!m) continue;
     const ys = [...m.keys()].sort((a, b) => a - b);
@@ -180,17 +218,17 @@ export function buildDataText(M, fetched, product, outreach) {
   L.push("Country factors:");
   L.push("Uptake factor = 0.5 (occasion wear, estimate) x community-mix adjustment (Punjabi/Sikh women count at 30%, estimate) x birthplace adjustment (women born outside India count at 60%, estimate). The Punjabi/Sikh and born-in-India shares are measured. Wedding activity (1-5) scores estimated Indian weddings a year (Indian-origin population x the country's marriage rate; UAE scored as the leading destination for Indian weddings abroad); it is context only and does not change the figures.");
   L.push("country | Indian-origin people | female share | Punjabi/Sikh share | born in India share | uptake factor | wedding activity (1-5) | est. Indian weddings a year | note | source of population figures | source of uptake shares | source of wedding estimate");
-  for (const f of M.factors) {
+  for (const f of M.factors.filter((x) => want(x.iso3))) {
     L.push(`${f.country} | ${f.indian_origin_people ?? "all women counted"} | ${f.female_share_of_indian_origin ?? "-"} | ${f.punjabi_sikh_share ?? "-"} | ${f.born_in_india_share ?? "-"} | ${f.wear_factor} | ${f.wedding_score} | ${f.weddings_per_year ?? "-"} | ${f.note} | ${f.source || "-"} | ${f.uptake_source || "-"} | ${f.wedding_source || "-"}`);
   }
-  if (hasF && M.filters.india_price) {
+  if (hasF && M.filters.india_price && want("IND")) {
     const ip = M.filters.india_price;
     L.push(`Price setting (India only): the figures use the dashboard's default price of Rs ${ip.default_price_inr}, at which about ${Math.round(100 * M.indiaAfford)}% of households in India can afford it. Visitors can change the price on the page; this data does not show their choice. ${ip.note}`);
     L.push("Share of households in India that can afford it at other prices: " + [200, 300, 500, 750, 1000, 1500, 2000].map((p) => `Rs ${p} = ${Math.round(100 * affordAtPrice(ip, p))}%`).join(", ") + ".");
     const ind = M.totals.find((t) => t.iso3 === "IND");
     if (ind && M.indiaAfford) L.push("Likely online buyers in India at each price (use these exact totals, do not work them out yourself): " + [200, 300, 500, 750, 1000, 1500, 2000].map((p) => `Rs ${p} = ${Math.round(ind.online * affordAtPrice(ip, p) / M.indiaAfford)}`).join(", ") + ". Other countries do not change with the price.");
   }
-  if (M.states && M.states.length) {
+  if (M.states && M.states.length && want("IND")) {
     L.push("India by state (likely online buyers at the default price, already ranked). India's figure is split by population share (NFHS-5, 2019-21), less for Sikh families (Census 2011, same 30% rule as abroad), the state's share of India's richest households (NFHS-5 wealth index) and women's internet use (NFHS-5: women 15-49 who ever used the internet). Other regional differences in traditional dress (for example the Northeast, Jammu and Kashmir) are not modelled:");
     L.push("rank. state | likely online buyers | share of India's people % | women ever used internet % | people in India's richest 40% of households %");
     M.states.forEach((r, i) => L.push(`${i + 1}. ${r.state} | ${r.value} | ${Math.round(r.population_share * 1000) / 10} | ${r.internet_women_pct} | ${r.top40_pct}`));
@@ -198,18 +236,18 @@ export function buildDataText(M, fetched, product, outreach) {
   if (hasF) {
     L.push("Who can afford it and who shops online. Can afford it = share of likely wearers in households with middle incomes or more (* = estimate). Shops online = World Bank Global Findex, % who bought something online in the past year; the women's figure is adjusted by age (15-24 vs 25+; women 55+ assumed to shop online less, estimated) and scaled by the richest-60% figure for women who can afford it. Findex covers all adults or women in the country, not only women of Indian origin, and buying anything online.");
     L.push("country | can afford it % | income source | women buying online % (year) | ages 15-24 % | ages 25+ % | richest 60% %");
-    for (const c of M.filters.countries || []) {
+    for (const c of (M.filters.countries || []).filter((x) => want(x.iso3))) {
       L.push(`${NAMES[c.iso3]} | ${Math.round(c.afford_share * 100)}${c.afford_estimate ? "*" : ""} | ${c.afford_source} | ${c.online_women_pct} (${c.online_year}) | ${c.online_young_pct} | ${c.online_older_pct} | ${c.online_richest60_pct}`);
     }
   }
-  const partners = buildPartnersText(outreach);
+  const partners = buildPartnersText(outreach, focus);
   if (partners) L.push("", partners);
   return L.join("\n");
 }
 
 // The Weddings page's list of businesses to approach (site/data/outreach.json, partners).
 // Names, types and areas only: the file has no contact details.
-export function buildPartnersText(O) {
+export function buildPartnersText(O, focus) {
   const P = O && O.partners && Array.isArray(O.partners.countries) ? O.partners.countries.filter((c) => c && Array.isArray(c.list) && c.list.length) : [];
   if (!P.length) return "";
   const clean = (s) => String(s ?? "").replace(/[\r\n|]+/g, " ").trim();
@@ -218,7 +256,7 @@ export function buildPartnersText(O) {
   L.push(`WEDDING PARTNERS (the Weddings page): ${total} businesses that serve Indian weddings, found by hand in public listings and articles. ${clean(O.partners.about)}`);
   L.push("Fit 3 = serves saree-wearing brides and families most closely (saree drapers, saree shops), 2 = serves Indian weddings more generally, 1 = loose fit. Within each country the list is sorted by fit.");
   L.push("Counts by country: " + P.map((c) => `${NAMES[c.iso3] || c.iso3} ${c.list.length}`).join(", ") + ".");
-  for (const c of P) {
+  for (const c of P.filter((x) => !focus || !focus.length || focus.includes(x.iso3))) {
     const rows = c.list.slice().sort((a, b) => (b.fit || 0) - (a.fit || 0) || clean(a.type).localeCompare(clean(b.type)) || clean(a.name).localeCompare(clean(b.name)));
     L.push("");
     L.push(`${NAMES[c.iso3] || c.iso3} (${rows.length}). Caveats: ${clean(c.note)}`);
