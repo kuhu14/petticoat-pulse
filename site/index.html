@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petticoat Pulse</title>
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<script src="theme.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
 :root{--fg:#1f1e1c;--muted:#6b6862;--bg:#faf9f6;--panel:#fff;--line:#e6e3dc;--accent:#c4622d;--accent-muted:#e8d9cc;--grid:#eeebe4;--bad:#b3261e;--radius:10px;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Georgia,"Times New Roman",serif}
-@media (prefers-color-scheme:dark){:root{--fg:#ece9e2;--muted:#a19d94;--bg:#1b1a18;--panel:#24231f;--line:#3a3833;--accent:#e08a57;--accent-muted:#4a3d33;--grid:#33312c}}
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--fg:#ece9e2;--muted:#a19d94;--bg:#1b1a18;--panel:#24231f;--line:#3a3833;--accent:#e08a57;--accent-muted:#4a3d33;--grid:#33312c}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--fg:#ece9e2;--muted:#a19d94;--bg:#1b1a18;--panel:#24231f;--line:#3a3833;--accent:#e08a57;--accent-muted:#4a3d33;--grid:#33312c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45}
 .pt{max-width:1200px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:20px}

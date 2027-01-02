@@ -45,6 +45,7 @@ echo "4/5 Uploading the dashboard..."
 sed "s#const CHAT_API_URL='[^']*';#const CHAT_API_URL='$CHAT';#" site/index.html > infra/index.deploy.html
 aws s3 cp infra/index.deploy.html "s3://$BUCKET/index.html" --region "$REGION" --content-type "text/html; charset=utf-8" --cache-control "max-age=300"
 aws s3 cp site/favicon.svg "s3://$BUCKET/favicon.svg" --region "$REGION" --content-type image/svg+xml --cache-control "max-age=86400"
+aws s3 cp site/theme.js "s3://$BUCKET/theme.js" --region "$REGION" --content-type "text/javascript; charset=utf-8" --cache-control "max-age=86400"
 rm -f infra/index.deploy.html
 aws s3 cp site/data/age_likelihood.json "s3://$BUCKET/data/age_likelihood.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"
 aws s3 cp site/data/country_factors.json "s3://$BUCKET/data/country_factors.json" --region "$REGION" --content-type application/json --cache-control "max-age=3600"

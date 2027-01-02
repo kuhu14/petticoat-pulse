@@ -25,6 +25,7 @@ Population figures come from the World Bank and refresh automatically every mont
 - How the number of women aged 30–64 has changed since 2000
 - The assumptions behind every estimate
 - **Ask the data:** a chat panel that answers questions such as "How many can afford it and buy online in India?", "Which age group buys the most in Canada?", "Compare the UK and Australia." or "Which saree drapers could we approach in the US?" It knows the Weddings page's list of wedding partners (names, types, areas, fit and caveats, with no contact details). Once the AI chat proxy is set up (see [AI chat](#ai-chat)), an AI model answers from the dashboard's figures. Until then, or if the proxy is unreachable or has hit its daily limit, the page answers by matching words in the question against the same figures.
+- **Light, dark or sunlight:** a switch at the top right of every page. Sunlight, the default, is light from sunrise to sunset and dark after, worked out from the visitor's time zone (no location is asked for). The choice is remembered in that browser.
 
 ## How the estimate works
 
@@ -167,6 +168,7 @@ Buyer filters (`buyer_filters.json`; each country also has an `afford_source` fi
 site/
   index.html                 the dashboard (a single page, charts drawn with D3)
   referral.html              demo of the recommendation rewards (sample data, kept in the browser)
+  theme.js                   the Light / Dark / Sunlight switch at the top right of both pages
   data/outreach.json         community outreach plan, weekly tracker counts and referral rules (optional)
   data/age_likelihood.json   likelihood by age group
   data/buyer_filters.json    who can afford it (with India's price rule) and who shops online, by country
