@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petticoat Pulse · Referral rewards</title>
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<script src="theme.js?v=1"></script>
+<script src="theme.js?v=3"></script>
 <meta name="claude:search" content="A prototype referral rewards platform for a petticoat brand. Women join, get a personal code and link to share, and earn a gift such as a free petticoat or a discount for every few friends who place a first order. A team view sets the reward rules, shows what each new customer costs, and lists members and referrals by country.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f15);--ink:light-dark(#22141b,#f6eaf0);--muted:light-dark(#6d5a63,#c2aab6);--line:light-dark(#ecdbe3,#3e2a34);--brand:light-dark(#8a1550,#e0679f);--brand-ink:#fff;--band:light-dark(#8a1550,#3a1027);--gold:light-dark(#e79a00,#f5b83a);--soft:light-dark(#fbf1f5,#261720)}
-@media (max-width:640px){header.band{padding-top:56px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -25,7 +24,8 @@ h3{font-size:16px;margin:20px 0 8px}
 header p{max-width:62ch;margin:0;color:#f7dbe8}
 .note{font-size:13px;color:var(--muted)}
 header .note{color:#e8bcd0;margin-top:10px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.tabrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px}[data-theme-slot]{margin-left:auto}
 nav button{background:transparent;color:#fff;border:1.5px solid #ffffff80;border-radius:999px;padding:0 18px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
 nav button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#22141b}
 button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--brand);color:var(--brand-ink);cursor:pointer}
@@ -71,11 +71,14 @@ td.n,th.n{text-align:right}
 <h1>Recommend us, get gifts</h1>
 <p id="pitch">Share your code with friends. They get money off their first order, and you get a gift for every few friends who buy.</p>
 <p class="note">Demo only: joining here does not sign you up. The people shown are samples, and anything you enter stays in this browser. <a href="index.html#referrals" style="color:#fff">Back to the dashboard</a></p>
+<div class="tabrow">
 <nav role="tablist">
 <button role="tab" id="t-join" aria-selected="true">Join</button>
 <button role="tab" id="t-me" aria-selected="false">My rewards</button>
 <button role="tab" id="t-team" aria-selected="false">Team view</button>
 </nav>
+<div data-theme-slot></div>
+</div>
 </div></header>
 
 <main>

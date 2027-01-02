@@ -1,14 +1,16 @@
-// Theme switch for every page: Light, Dark, or Sunlight (light from sunrise to sunset
+// Theme switch for every page: Light, Dark, or Auto (light from sunrise to sunset
 // where the visitor is). Loaded in <head> without defer so the page never flashes the
 // wrong colours. Sets <html data-theme="light|dark">; the choice is kept in this
-// browser only (localStorage). No location is asked for: the time zone gives a rough
+// browser only (localStorage). The switch sits in the page's [data-theme-slot] if it
+// has one (the referral page's button row), otherwise in the top right corner. No location is asked for: the time zone gives a rough
 // place, which is close enough for sunrise and sunset.
 (function () {
   var KEY = "pp-theme", root = document.documentElement;
+  // The usual theme icons: a sun, a moon, and a half-filled circle for automatic.
   var CHOICES = [
-    { id: "light", label: "Light", icon: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>' },
-    { id: "dark", label: "Dark", icon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>' },
-    { id: "sun", label: "Sunlight", icon: '<path d="M3 17.5h18M6.5 17.5a5.5 5.5 0 0 1 11 0M12 6.5v2.4M5.2 10.2l1.6 1.4M18.8 10.2l-1.6 1.4M8 21h8"/>' },
+    { id: "light", label: "Light", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>' },
+    { id: "dark", label: "Dark", icon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>' },
+    { id: "sun", label: "Auto (by sunlight)", icon: '<circle cx="12" cy="12" r="9"/><path class="fill" d="M12 3a9 9 0 0 1 0 18z"/>' },
   ];
 
   // Rough places for time zones where most visitors are; elsewhere the UTC offset
@@ -70,7 +72,7 @@
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i], id = b.getAttribute("data-theme-id");
       b.setAttribute("aria-pressed", String(id === c));
-      if (id === "sun") b.title = "Sunlight: light by day, dark after sunset" + (hint && c === "sun" ? " (now " + hint + ")" : "");
+      if (id === "sun") b.title = "Auto: light by day, dark after sunset" + (hint && c === "sun" ? " (now " + hint + ")" : "");
     }
   }
   apply();
@@ -88,8 +90,10 @@
       ".theme-switch button:hover{color:var(--fg,var(--ink))}" +
       ".theme-switch button[aria-pressed=true]{background:var(--accent,var(--brand));color:#fff}" +
       ".theme-switch button:focus-visible{outline:2px solid var(--accent,var(--brand));outline-offset:1px}" +
-      ".theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
-      ".theme-switch button[data-theme-id=dark] svg{fill:currentColor;stroke:none}" +
+      ".theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}" +
+      ".theme-switch svg .fill{fill:currentColor;stroke:none}" +
+      ".theme-switch.in-slot{position:static;box-shadow:none}" +
+      ".theme-switch.in-slot button{width:36px;height:36px}" +
       "@media print{.theme-switch{display:none}}";
     document.head.appendChild(css);
     var box = document.createElement("div");
@@ -109,7 +113,8 @@
       });
       box.appendChild(b);
     });
-    document.body.appendChild(box);
+    var slot = document.querySelector("[data-theme-slot]");
+    if (slot) { box.classList.add("in-slot"); slot.appendChild(box); } else document.body.appendChild(box);
     apply();
   }
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
